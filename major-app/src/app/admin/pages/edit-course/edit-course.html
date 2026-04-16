@@ -1,0 +1,105 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-10 col-xl-8">
+      
+      <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+        <div class="card-header bg-primary bg-gradient py-3 px-4">
+          <h4 class="mb-0 text-white fw-bold">
+            <i class="bi bi-pencil-square me-2"></i>Edit Course
+          </h4>
+        </div>
+
+        <div class="card-body p-4 p-md-5">
+          <form [formGroup]="courseForm" (ngSubmit)="onSubmit()" class="needs-validation">
+            
+            <div class="row g-4">
+              <div class="col-12">
+                <label class="form-label fw-semibold">Course Title</label>
+                <input type="text" formControlName="title" class="form-control form-control-lg shadow-none" placeholder="e.g. Advanced Angular Patterns">
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Course Thumbnail</label>
+                <div class="media-upload-wrapper">
+                  <div *ngIf="oldImage && !imagePreview" class="current-media mb-3">
+                    <img [src]="'http://localhost:3000/upload/' + oldImage" class="img-thumbnail rounded-3 shadow-sm">
+                    <small class="text-muted d-block mt-1 text-center">Current Image</small>
+                  </div>
+                  <div *ngIf="imagePreview" class="preview-media mb-3">
+                    <img [src]="imagePreview" class="img-thumbnail rounded-3 border-primary shadow-sm">
+                    <small class="text-primary d-block mt-1 text-center fw-medium">New Preview</small>
+                  </div>
+                  <input type="file" id="imageInput" class="form-control" (change)="onImageChange($event)" accept="image/*">
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Course Trailer</label>
+                <div class="media-upload-wrapper">
+                  <div *ngIf="oldVideo && !videoName" class="current-media mb-3">
+                    <video [src]="'http://localhost:3000/upload/' + oldVideo" class="w-100 rounded-3 shadow-sm" style="max-height: 120px;" controls></video>
+                    <small class="text-muted d-block mt-1 text-center">Current Video</small>
+                  </div>
+                  <div *ngIf="videoName" class="video-badge mb-3 d-flex align-items-center justify-content-center p-3 border border-dashed rounded-3">
+                    <i class="bi bi-play-circle-fill text-primary me-2 fs-4"></i>
+                    <span class="text-truncate small fw-medium">{{ videoName }}</span>
+                  </div>
+                  <input type="file" id="videoInput" class="form-control" (change)="onVideoChange($event)" accept="video/*">
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Price (₹)</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0">₹</span>
+                  <input type="number" formControlName="price" class="form-control form-control-lg border-start-0 shadow-none">
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Category</label>
+                <select formControlName="category" class="form-select form-select-lg shadow-none">
+                  <option value="" disabled>Select a Category</option>
+                  <option *ngFor="let c of categories" [value]="c._id">{{ c.cat_name }}</option>
+                </select>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label fw-semibold">Description</label>
+                <textarea formControlName="description" class="form-control shadow-none" rows="4" placeholder="Describe what students will learn..."></textarea>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Instructor</label>
+                <select formControlName="instructor" class="form-select shadow-none">
+                  <option *ngFor="let u of users" [value]="u._id">{{ u.username }}</option>
+                </select>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Course Difficulty</label>
+                <div class="d-flex gap-2">
+                  <select formControlName="level" class="form-select shadow-none">
+                    <option value="beginner">Beginner</option>
+                    <option value="intermediate">Intermediate</option>
+                    <option value="advanced">Advanced</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="col-12 pt-3">
+                <button class="btn btn-primary btn-lg w-100 py-3 rounded-3 shadow fw-bold transition-all" [disabled]="isSubmitting || courseForm.invalid">
+                  <span *ngIf="!isSubmitting">Update Course Details</span>
+                  <span *ngIf="isSubmitting" class="spinner-border spinner-border-sm me-2"></span>
+                  <span *ngIf="isSubmitting">Saving Changes...</span>
+                </button>
+              </div>
+
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

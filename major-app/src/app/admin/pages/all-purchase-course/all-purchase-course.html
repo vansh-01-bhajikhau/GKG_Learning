@@ -1,0 +1,63 @@
+<div class="container mt-5">
+
+    <h2 class="text-center mb-4">All Orders</h2>
+
+    <table class="table table-bordered table-striped">
+
+        <thead class="table-dark">
+            <tr>
+                <th>#</th>
+                <th>User</th>
+                <th>Courses</th>
+                <th>Courses Id</th>
+                <th>Total Amount</th>
+                <th>Payment Mode</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <tr *ngFor="let order of orders; let i = index">
+
+                <td>{{i+1}}</td>
+
+                <td>
+                    {{order.userId?.username}}
+                </td>
+
+                <td class="course-list">
+                    <div *ngFor="let course of order.courses" class="course-item">
+                        <strong>{{course.title}}</strong> (₹{{course.price}})
+                    </div>
+                </td>
+
+                <td>
+                    <div *ngFor="let course of order.courses" class="text-id">
+                        #{{course._id}}
+                    </div>
+                </td>
+
+                <td class="fw-bold text-success">
+                    ₹{{order.totalAmount}}
+                </td>
+
+                <td>
+                    {{order.paymentMode}}
+                </td>
+
+                <td>
+                    {{order.createdAt | date:'medium'}}
+                </td>
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+    <div *ngIf="orders.length === 0" class="text-center mt-4">
+        <h5>No orders found</h5>
+    </div>
+
+</div>

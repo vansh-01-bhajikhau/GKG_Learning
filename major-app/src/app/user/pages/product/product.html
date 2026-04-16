@@ -1,0 +1,76 @@
+<section class="courses-header text-center">
+    <div class="container">
+        <h1>Explore our courses</h1>
+        <p class="lead">Discover expert-led courses across development, data, design, and more.</p>
+        <!-- simple search bar (modern touch) -->
+        <div class="row justify-content-center mt-4">
+            <div class="col-md-6">
+                <div class="input-group">
+
+                    <!-- Search Input -->
+                    <!-- Search Input -->
+                    <input type="text" class="form-control form-control-lg bg-white" [(ngModel)]="searchText"
+                        (input)="searchCourse()"
+                        placeholder="Search courses like Angular, Python, UI/UX, Data Science..."
+                        style="border-radius: 60px 0 0 60px; border: 1px solid #ebddd1;">
+
+                    <!-- Search Button -->
+                    <button class="btn" (click)="searchCourse()"
+                        style="background: #e8c37b; border-radius: 0 60px 60px 0; color: #1e3a3f; font-weight: 600; padding: 0 2rem;">
+                        Search
+                    </button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== COURSES SECTION (filter sidebar + grid) ===== -->
+<div class="container my-5">
+    <div class="row">
+        <div class="col-lg-3 col-md-6 mt-4" *ngFor="let c of filteredCourses">
+            <div class="course-card" [routerLink]="['/explore', c._id]">
+
+                <div class="course-thumb">
+                    <div class="badge-bestseller">Bestseller</div>
+
+                    <img [src]="'http://localhost:3000/upload/' + c.image" alt="{{c.title}}" class="course-img">
+
+                    <div class="image-overlay"></div>
+                </div>
+
+                <div class="course-body">
+                    <h3 class="course-title">{{c.title}}</h3>
+
+                    <p class="course-instructor">
+                        {{ c.instructor?.username ? c.instructor.username : 'GKG Expert' }}
+                    </p>
+                </div>
+
+                <div class="course-footer">
+                    <div class="price-section">
+                        <span class="current-price">₹{{c.price}}</span>
+                        <span class="old-price">₹3,499</span>
+                    </div>
+
+                    <!-- 🔥 NOT PURCHASED -->
+                    <button *ngIf="!isPurchased(c._id)" class="btn-purchase"
+                        (click)="$event.stopPropagation(); addToCart(c._id)">
+                        Purchase
+                    </button>
+
+                    <!-- 🔥 ALREADY PURCHASED -->
+                    <button *ngIf="isPurchased(c._id)" class="btn btn-success"
+                        (click)="$event.stopPropagation(); startLearning(c._id)">
+                        Start Learning
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div *ngIf="filteredCourses.length === 0" class="text-center mt-5">
+        <h4>No courses found 😕</h4>
+    </div>
+</div>

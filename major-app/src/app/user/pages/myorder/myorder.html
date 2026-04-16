@@ -1,0 +1,118 @@
+<div class="container my-5">
+
+  <div class="d-flex justify-content-between align-items-center mb-5">
+    <h2 class="library-title">My Learning Library</h2>
+    <span class="badge bg-soft-teal">{{ orders.length }} Orders Found</span>
+  </div>
+
+  <!-- ORDER LOOP -->
+  <div *ngFor="let order of orders" class="order-master-card mb-4">
+
+    <!-- ORDER HEADER -->
+    <div class="order-header d-flex justify-content-between align-items-center">
+
+      <div class="order-meta">
+        <span class="label">ORDER ID:</span>
+        <span class="value">#{{ order._id.slice(-6).toUpperCase() }}</span>
+
+        <span class="divider">|</span>
+
+        <span class="label">DATE:</span>
+        <span class="value">{{ order.createdAt | date:'mediumDate' }}</span>
+      </div>
+
+      <div class="payment-status">
+        <span class="badge-payment">{{ order.paymentMode }}</span>
+      </div>
+
+    </div>
+
+    <!-- ORDER BODY -->
+    <div class="order-body">
+      <div class="row align-items-center">
+
+        <!-- COURSE LIST -->
+        <div class="col-lg-8">
+
+          <div class="course-list-container">
+
+            <!-- COURSE LOOP -->
+            <div *ngFor="let course of order.courses" class="mini-course-item">
+
+              <div class="course-icon">
+                <i class="bi bi-play-circle-fill"></i>
+              </div>
+
+              <div class="course-info">
+
+                <h5 class="m-0">{{ course.title }}</h5>
+
+                <p class="m-0 text-muted small">
+                  Lifetime Access • HD Content
+                </p>
+
+                <!-- START LEARNING BUTTON -->
+                <button
+                  class="btn btn-sm btn-player mt-2"
+                  (click)="goToCourse(course._id)">
+
+                  <i class="bi bi-rocket-takeoff me-1"></i>
+                  Start Learning
+
+                </button>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- ORDER SUMMARY -->
+        <div class="col-lg-4 border-start-lg ps-lg-4 mt-4 mt-lg-0">
+
+          <div class="summary-box">
+
+            <div class="d-flex justify-content-between mb-2">
+              <span class="text-muted">Total Paid</span>
+              <span class="order-price">₹{{ order.totalAmount }}</span>
+            </div>
+
+            <!-- DOWNLOAD INVOICE -->
+            <button
+              class="btn btn-invoice w-100 mt-2"
+              (click)="downloadInvoice(order)">
+
+              <i class="bi bi-file-earmark-pdf"></i>
+              Download Invoice
+
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- EMPTY LIBRARY -->
+  <div *ngIf="orders.length === 0" class="empty-library text-center">
+
+    <div class="empty-icon">📚</div>
+
+    <h3>Your library is empty</h3>
+
+    <p class="text-muted">
+      Start your learning journey by exploring our top-rated courses.
+    </p>
+
+    <a routerLink="/courses" class="btn btn-primary-teal mt-3">
+      Browse Courses
+    </a>
+
+  </div>
+
+</div>

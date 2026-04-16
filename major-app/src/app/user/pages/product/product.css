@@ -1,0 +1,213 @@
+/* Color Palette */
+:root {
+    --primary-teal: #1e3a3f;
+    --accent-gold: #e8c37b;
+    --text-main: #2d3436;
+    --text-muted: #636e72;
+}
+
+.course-card {
+    background: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #edf2f7;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+}
+
+
+.course-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    border-color: var(--accent-gold);
+}
+
+/* Thumbnail */
+.course-thumb {
+    position: relative;
+    height: 170px;
+    overflow: hidden;
+}
+
+.course-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.course-card:hover .course-img {
+    transform: scale(1.08);
+}
+
+.badge-bestseller {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--accent-gold);
+    color: var(--primary-teal);
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 4px;
+    z-index: 2;
+    text-transform: uppercase;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Body */
+.course-body {
+    padding: 1.25rem;
+    flex-grow: 1;
+}
+
+.course-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 6px;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.course-instructor {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+}
+
+/* Rating */
+.rating-container {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.rating-score {
+    font-weight: 800;
+    color: #b4690e;
+    font-size: 0.9rem;
+}
+
+.stars {
+    color: #eb8a05;
+    font-size: 0.8rem;
+}
+
+.rating-count {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+}
+
+/* Footer - THE FIX IS HERE */
+.course-footer {
+    padding: 1rem 1.25rem;
+    background: #f8fafc;
+    border-top: 1px solid #edf2f7;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* Ensuring visibility */
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.price-section {
+    display: flex;
+    flex-direction: column;
+}
+
+.current-price {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--primary-teal);
+}
+
+.old-price {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-decoration: line-through;
+}
+
+/* Button Styling */
+.btn-purchase {
+    background: #636e72;
+    color: white;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+}
+
+.btn-purchase:hover {
+    background: #2a5057;
+    transform: scale(1.05);
+}
+
+.courses-header {
+  padding: 80px 0;
+  /* A soft, warm gradient to complement the 'accent-gold' and 'primary-teal' */
+  background: linear-gradient(135deg, #fdfbf9 0%, #f2ede8 100%);
+  border-bottom: 1px solid #eee6de;
+  margin-bottom: 2rem;
+}
+
+.courses-header h1 {
+  font-size: 3rem;
+  font-weight: 900;
+  color: var(--primary-teal);
+  letter-spacing: -1px;
+  margin-bottom: 15px;
+}
+
+.courses-header .lead {
+  color: var(--text-light);
+  font-size: 1.15rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Search Bar Enhancements */
+.courses-header .input-group {
+  box-shadow: 0 10px 30px rgba(30, 58, 63, 0.08);
+  border-radius: 60px;
+  transition: transform 0.3s ease;
+}
+
+.courses-header .input-group:focus-within {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 35px rgba(30, 58, 63, 0.12);
+}
+
+.courses-header .form-control {
+  padding-left: 2rem;
+  height: 60px;
+  border-right: none !important;
+  font-size: 1rem;
+}
+
+.courses-header .form-control:focus {
+  box-shadow: none;
+  border-color: #ebddd1;
+}
+
+.courses-header .btn {
+  transition: all 0.3s ease;
+  border: 1px solid #e8c37b;
+  border-left: none;
+}
+
+.courses-header .btn:hover {
+  background: #dfb564 !important; /* Slightly darker gold on hover */
+  color: #1e3a3f;
+  letter-spacing: 0.5px;
+}

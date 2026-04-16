@@ -1,0 +1,165 @@
+
+
+/* ----- wrapper: sidebar + main (flex) ----- */
+.content-wrapper {
+    display: flex;
+    flex: 1 0 auto;
+    /* pushes footer down */
+}
+
+/* ----- sidebar (dashboard, course, users, categories) ----- */
+.sidebar {
+    width: 280px;
+    background: #103247;
+    /* slightly lighter navy */
+    color: #d6e6f5;
+    box-shadow: inset -1px 0 0 #2b4d69;
+    padding: 2rem 0 1rem;
+    flex-shrink: 0;
+    overflow-y: auto;
+    height: 1223px;
+}
+
+.sidebar .nav {
+    padding: 0 1rem;
+}
+
+.sidebar .nav-item {
+    width: 100%;
+    margin: 0.2rem 0;
+}
+
+.sidebar .nav-link {
+    color: #c2d9ef;
+    font-weight: 500;
+    padding: 0.9rem 1.2rem;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    transition: 0.15s;
+}
+
+.sidebar .nav-link i {
+    font-size: 1.5rem;
+    width: 28px;
+    color: #8cb3d4;
+}
+
+.sidebar .nav-link:hover {
+    background: #1b4460;
+    color: white;
+}
+
+.sidebar .nav-link.active {
+    background: #1f5170;
+    color: white;
+    box-shadow: 0 6px 12px -6px #0b2638;
+}
+
+.sidebar .nav-link.active i {
+    color: white;
+}
+
+.sidebar-divider {
+    height: 1px;
+    background: #2b5270;
+    margin: 1.5rem 1.2rem;
+}
+
+.sidebar-footer-text {
+    padding: 1rem 1.8rem;
+    font-size: 0.8rem;
+    color: #7fa3c2;
+}
+
+/* ----- main content (grows) ----- */
+.main-content {
+    flex: 1;
+    background: #f8fcff;
+    padding: 2rem 2rem 1rem;
+    overflow-y: auto;
+    width: 1223px;
+}
+
+/* page header inside main */
+.page-header {
+    margin-bottom: 2rem;
+}
+
+.page-header h1 {
+    font-weight: 700;
+    color: #0b2b3f;
+    font-size: 2.2rem;
+}
+
+.breadcrumb-custom {
+    background: transparent;
+    padding: 0;
+    color: #577b9c;
+}
+
+/* dashboard stat cards */
+.stat-card {
+    background: white;
+    border-radius: 2rem;
+    padding: 1.8rem 1.5rem;
+    border: 1px solid #ddecf9;
+    box-shadow: 0 12px 25px -15px rgba(15, 50, 80, 0.1);
+    transition: 0.15s;
+    height: 100%;
+}
+
+.stat-card:hover {
+    border-color: #b6d2ec;
+}
+
+.stat-icon {
+    background: #e6f2fe;
+    color: #1b4e75;
+    width: 56px;
+    height: 56px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    margin-bottom: 1.2rem;
+}
+
+.stat-number {
+    font-weight: 800;
+    font-size: 2.2rem;
+    color: #0b2b3f;
+}
+
+.stat-label {
+    color: #4f7698;
+    font-weight: 500;
+}
+
+/* quick action buttons */
+.action-btn {
+    background: #ecf5fd;
+    border: none;
+    border-radius: 40px;
+    padding: 0.7rem 1.5rem;
+    font-weight: 600;
+    color: #1b4e75;
+    margin-right: 0.8rem;
+    margin-bottom: 0.8rem;
+}
+
+.action-btn i {
+    font-size: 1.2rem;
+}
+
+/* tables */
+.recent-table {
+    background: white;
+    border-radius: 2rem;
+    padding: 1.5rem;
+    margin-top: 2rem;
+    border: 1px solid #e3effa;
+}
+

@@ -1,0 +1,184 @@
+/* cart header */
+.cart-header {
+    background: linear-gradient(135deg, #f9f2e9 0%, #f0e5d8 100%);
+    padding: 3rem 0;
+    border-bottom: 1px solid #ddd2c5;
+    margin-bottom: 2rem;
+}
+
+.cart-header h1 {
+    font-weight: 800;
+    color: #1e3a3f;
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+}
+
+/* cart items */
+.cart-item {
+    background: white;
+    border-radius: 2rem;
+    padding: 1.5rem;
+    border: 1px solid #ebddd1;
+    box-shadow: 0 15px 25px -18px #bba88f;
+    margin-bottom: 1.2rem;
+    transition: 0.2s;
+}
+
+.cart-item:hover {
+    border-color: #e8c37b;
+    box-shadow: 0 20px 30px -18px #7e6852;
+}
+
+.course-thumb-small {
+    width: 80px;
+    height: 70px;
+    background: linear-gradient(145deg, #e0d6ca, #dacbbd);
+    border-radius: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #1e3a3f;
+    font-size: 2rem;
+}
+
+.course-info h4 {
+    font-weight: 700;
+    color: #1e3a3f;
+    margin-bottom: 0.3rem;
+    font-size: 1.1rem;
+}
+
+.course-meta {
+    color: #6a7c7e;
+    font-size: 0.85rem;
+}
+
+.price-cart {
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: #1e3a3f;
+}
+
+.old-price {
+    font-size: 0.9rem;
+    color: #9b8e80;
+    text-decoration: line-through;
+    margin-left: 0.3rem;
+}
+
+.remove-btn {
+    background: transparent;
+    border: 1px solid #ebddd1;
+    border-radius: 40px;
+    padding: 0.3rem 1rem;
+    color: #6a7c7e;
+    font-size: 0.85rem;
+}
+
+.remove-btn:hover {
+    background: #ffebeb;
+    border-color: #ff8a8a;
+    color: #d14545;
+}
+
+/* payment card (cart-card) */
+.cart-card {
+    background: white;
+    border-radius: 2.5rem;
+    border: 1px solid #ebddd1;
+    box-shadow: 0 25px 40px -20px #bba88f;
+    padding: 2rem !important;
+}
+
+.address-label {
+    font-weight: 600;
+    color: #1e3a3f;
+    margin-bottom: 0.8rem;
+    font-size: 1rem;
+}
+
+.form-select {
+    border: 1.5px solid #ebddd1;
+    border-radius: 60px;
+    padding: 0.7rem 1.2rem;
+    font-size: 0.95rem;
+    background-color: #fbf9f7;
+}
+
+.form-select:focus {
+    border-color: #e8c37b;
+    box-shadow: 0 0 0 4px rgba(232, 195, 123, 0.2);
+}
+
+.payment-icons {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+}
+
+.payment-icon {
+    background: white;
+    border: 1px solid #ebddd1;
+    border-radius: 30px;
+    padding: 0.3rem 0.9rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #1e3a3f;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.payment-icon i {
+    color: #e8c37b;
+}
+
+.secure-badge {
+    background: #f0ece6;
+    border-radius: 40px;
+    padding: 0.8rem 1rem;
+    color: #4d5c5e;
+    font-size: 0.85rem;
+    border: 1px solid #e0d2c2;
+}
+
+.divider-custom {
+    display: flex;
+    align-items: center;
+    color: #8a9ca5;
+    font-size: 0.8rem;
+}
+
+.divider-line {
+    flex: 1;
+    height: 1px;
+    background: #ebddd1;
+}
+
+.total-amount {
+    font-weight: 800;
+    color: #1e3a3f;
+    font-size: 1.8rem;
+}
+
+.price-badge {
+    background: #e8c37b20;
+    color: #1e3a3f;
+    border-radius: 40px;
+    padding: 0.2rem 1rem;
+    font-weight: 600;
+}
+
+.btn-pay {
+    background: #1e3a3f;
+    color: white;
+    border-radius: 60px;
+    padding: 0.9rem;
+    font-weight: 600;
+    border: none;
+}
+
+.btn-pay:hover {
+    background: #2a5057;
+}

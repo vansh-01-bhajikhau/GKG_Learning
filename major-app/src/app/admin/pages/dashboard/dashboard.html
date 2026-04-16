@@ -1,0 +1,182 @@
+<div class="db">
+
+  <!-- ─── Header ─── -->
+  <header class="db-hdr">
+    <div>
+      <nav class="bc" aria-label="breadcrumb">
+        <span class="bc-item">Admin</span>
+        <span class="bc-sep">/</span>
+        <span class="bc-item active">Dashboard</span>
+      </nav>
+      <h1 class="db-title">Command center</h1>
+      <p class="db-sub">Comprehensive overview of GKG Learning's operational performance.</p>
+    </div>
+
+    <div class="hdr-actions">
+      <div class="status-pill">
+        <span class="s-dot green"></span>
+        All systems operational
+      </div>
+      <button class="btn-icon" (click)="refreshDashboard()" title="Refresh data" aria-label="Refresh dashboard">
+        <i class="bi bi-arrow-clockwise"></i>
+      </button>
+      <button class="btn-primary" routerLink="/admin/addcourse">
+        <i class="bi bi-plus-lg"></i>
+        Create course
+      </button>
+    </div>
+  </header>
+
+  <!-- ─── KPI Cards ─── -->
+  <div class="kpi-grid">
+    <div class="kpi-card" *ngFor="let stat of kpiStats">
+      <div class="kpi-top">
+        <div class="kpi-icon" [ngStyle]="{'background': stat.iconBg, 'color': stat.iconColor}">
+          <i class="bi" [ngClass]="stat.icon"></i>
+        </div>
+        <span class="trend-tag" [class.positive]="stat.trendUp" [class.neutral]="!stat.trendUp">
+          {{ stat.trend }}
+        </span>
+      </div>
+      <div class="kpi-val">{{ stat.value }}</div>
+      <div class="kpi-lbl">{{ stat.label }}</div>
+    </div>
+  </div>
+
+  <!-- ─── Charts Row ─── -->
+  <div class="charts-row">
+
+    <!-- Revenue Chart -->
+    <div class="card">
+      <div class="card-hdr">
+        <div>
+          <h2 class="card-title">Revenue analytics</h2>
+          <span class="card-sub">Monthly billing performance</span>
+        </div>
+        <div class="seg-ctrl">
+          <button
+            class="seg"
+            *ngFor="let r of ranges"
+            [class.active]="activeRange === r.value"
+            (click)="setRange(r.value)"
+          >{{ r.label }}</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="chart-wrap">
+          <canvas #revenueChart></canvas>
+        </div>
+        <div class="chart-legend">
+          <span class="leg-item"><span class="leg-sq" style="background:#6366f1"></span>Revenue</span>
+          <span class="leg-item"><span class="leg-sq leg-dashed" style="border-color:#10b981"></span>Target</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Distribution Chart -->
+    <div class="card">
+      <div class="card-hdr">
+        <div>
+          <h2 class="card-title">Market distribution</h2>
+          <span class="card-sub">Category popularity</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="donut-wrap">
+          <canvas #distributionChart></canvas>
+          <div class="donut-center">
+            <div class="donut-num">{{ course?.length || 0 }}</div>
+            <div class="donut-sub">Courses</div>
+          </div>
+        </div>
+        <div class="chart-legend">
+          <span class="leg-item" *ngFor="let cat of catLegend">
+            <span class="leg-sq" [ngStyle]="{'background': cat.color}"></span>
+            {{ cat.name }} {{ cat.pct }}%
+          </span>
+        </div>
+        <div class="mini-stats">
+          <div class="mini-stat">
+            <div class="mini-val" style="color:#10b981">94%</div>
+            <div class="mini-lbl">Completion</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-val">₹{{ avgPrice | number }}</div>
+            <div class="mini-lbl">Avg. price</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-val" style="color:#6366f1">81%</div>
+            <div class="mini-lbl">Enrolled</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── Activity Table ─── -->
+  <div class="tbl-card">
+    <div class="tbl-hdr">
+      <div>
+        <h2 class="card-title">Recent transactions &amp; events</h2>
+        <span class="card-sub">Latest platform activity log</span>
+      </div>
+      <button class="btn-link">View all logs →</button>
+    </div>
+
+    <!-- Loading state -->
+    <div class="tbl-loading" *ngIf="loading">
+      <div class="spinner"></div>
+      <span>Loading activity…</span>
+    </div>
+
+    <!-- Empty state -->
+    <div class="tbl-empty" *ngIf="!loading && activities.length === 0">
+      <i class="bi bi-inbox"></i>
+      <p>No recent activity found.</p>
+    </div>
+
+    <!-- Table -->
+    <div class="tbl-scroll" *ngIf="!loading && activities.length > 0">
+      <table>
+        <thead>
+          <tr>
+            <th>Entity</th>
+            <th>Category</th>
+            <th>Status</th>
+            <th>Confidence</th>
+            <th class="text-right">Timestamp</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of activities">
+            <td>
+              <div class="ent-cell">
+                <div class="ent-avatar" [ngStyle]="{'background': item.iconBg, 'color': item.iconColor}">
+                  <i class="bi" [ngClass]="item.icon"></i>
+                </div>
+                <div>
+                  <div class="ent-name">{{ item.title }}</div>
+                  <div class="ent-id">{{ item.subtitle }}</div>
+                </div>
+              </div>
+            </td>
+            <td><span class="badge">{{ item.category }}</span></td>
+            <td>
+              <div class="status-cell">
+                <span class="s-dot" [ngStyle]="{'background': item.statusColor}"></span>
+                <span>{{ item.status }}</span>
+              </div>
+            </td>
+            <td>
+              <div class="prog-wrap">
+                <div class="prog-bar" [ngStyle]="{'width': item.metric + '%', 'background': item.statusColor}"></div>
+              </div>
+            </td>
+            <td class="text-right text-muted">{{ item.time | date:'MMM d, HH:mm' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>

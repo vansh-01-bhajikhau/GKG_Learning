@@ -1,0 +1,81 @@
+.edit-container {
+    background-color: #f8fafc;
+    min-height: calc(100vh - 80px);
+    width:1230px
+}
+
+.edit-card {
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+}
+
+.input-group-custom {
+    position: relative;
+}
+
+.input-group-custom i {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    font-size: 1.1rem;
+}
+
+.category-id-badge {
+    background: #f1f5f9;
+    color: #64748b;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+/* Image Preview Styles */
+.image-preview-wrapper {
+    width: 100px;
+    height: 100px;
+    border-radius: 15px;
+    overflow: hidden;
+    background: #f1f5f9;
+    border: 3px solid #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.image-preview-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.border-dashed {
+    border: 2px dashed #e2e8f0 !important;
+}
+
+.image-management-box {
+    background: #fcfcfd;
+}
+
+.extra-small {
+    font-size: 0.65rem;
+}
+
+/* Loading Spinner & Buttons */
+.btn-primary {
+    background-color: #2563eb;
+    border: none;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background-color: #1d4ed8;
+}
+
+.btn-primary:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}

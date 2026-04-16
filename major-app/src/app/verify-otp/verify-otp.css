@@ -1,0 +1,53 @@
+/* Inherits gkg-auth-wrapper and gkg-card from your previous CSS */
+
+.accent-blue {
+    background: linear-gradient(135deg, #1b4a6b, #3a7ca5) !important;
+}
+
+.otp-main-input {
+    text-align: center;
+    font-size: 2rem !important;
+    letter-spacing: 1rem; /* This creates the "spaced" look for digits */
+    font-weight: 800;
+    color: var(--gkg-primary);
+    border: 2px solid #e1eaf1;
+    height: 70px !important;
+}
+
+.otp-main-input::placeholder {
+    letter-spacing: 0.5rem;
+    color: #cbdbe9;
+    opacity: 0.5;
+}
+
+.btn-link-gkg {
+    background: none;
+    border: none;
+    color: var(--gkg-primary);
+    font-weight: 700;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 0;
+    font-size: 0.85rem;
+}
+
+.btn-link-gkg:hover {
+    color: var(--gkg-accent);
+}
+
+/* Specific button color for success state */
+.btn-gkg-primary {
+    background: #0b2b3f; /* Deep GKG Teal */
+    color:white;
+    border-radius: 20px;
+}
+
+.back-link {
+    margin-top: 15px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-decoration: none;
+}

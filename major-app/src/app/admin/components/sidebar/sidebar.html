@@ -1,0 +1,48 @@
+<aside class="sidebar-wrapper">
+  <div class="sidebar-brand">
+    <div class="brand-container">
+      <div class="brand-icon">G</div>
+      <div class="brand-info">
+        <h6 class="brand-title">GKG Admin</h6>
+        <span class="brand-status">
+          <span class="status-dot"></span> Online
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sidebar-content">
+    <ng-container *ngFor="let group of menuGroups">
+      <div class="nav-group-label">{{ group.label }}</div>
+
+      <nav class="nav-list">
+        <a *ngFor="let link of group.items" 
+           [routerLink]="link.path" 
+           routerLinkActive="active"
+           [routerLinkActiveOptions]="{ exact: link.exact ?? false }" 
+           class="nav-item">
+          
+          <div class="icon-box">
+            <i [class]="link.icon"></i>
+          </div>
+          
+          <span class="nav-label">{{ link.title }}</span>
+          
+          <i class="bi bi-chevron-right arrow-icon"></i>
+        </a>
+      </nav>
+    </ng-container>
+  </div>
+
+  <div class="sidebar-footer">
+    <a routerLink="/login" class="logout-card">
+      <div class="logout-icon">
+        <i class="bi bi-box-arrow-right"></i>
+      </div>
+      <div class="logout-text">
+        <span class="main-text">Sign Out</span>
+        <span class="sub-text">Workspace</span>
+      </div>
+    </a>
+  </div>
+</aside>

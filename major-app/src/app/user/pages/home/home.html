@@ -1,0 +1,181 @@
+<app-chatbot></app-chatbot>
+
+<!-- ===== HERO ===== -->
+<section class="hero-section ">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-7 animate-fade-in-left">
+
+        <div class="hero-title">
+          <span class="bg-warning un p-1">unlock</span> your potential,<br>anytime, anywhere
+        </div>
+
+        <p class="hero-sub">
+          Expert-led courses with a human touch. Join a global community and gain knowledge that lasts.
+        </p>
+
+        <div class="search-bar animate-float">
+          <input type="text" placeholder="Search for courses (e.g. Python, leadership)" [(ngModel)]="searchText"
+            name="searchText">
+          <button>Search</button>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item"><i class="bi bi-play-circle-fill"></i> 680+ courses</div>
+          <div class="stat-item"><i class="bi bi-people-fill"></i> 1.7M learners</div>
+          <div class="stat-item"><i class="bi bi-star-fill"></i> 4.8 rating</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CATEGORIES ===== -->
+<div class="container section-space reveal-on-scroll">
+
+  <div class="d-flex justify-content-between align-items-end flex-wrap mb-4">
+    <div>
+      <h2 class="section-title">Explore fresh categories</h2>
+      <p class="section-sub">Start your journey with topics that inspire you</p>
+    </div>
+
+    <a [routerLink]="'/categories'" class="view-all-link">
+      All categories <i class="bi bi-arrow-right"></i>
+    </a>
+  </div>
+
+  <p>Total Categories: {{ category.length }}</p>
+
+  <div class="row g-4">
+    <div class="col-lg-2 col-md-4 col-6" *ngFor="let c of category || []">
+      <div class="category-card">
+        <a [routerLink]="['/product', c._id]">
+
+          <img [src]="'http://localhost:3000/upload/' + c.cat_pic" class="img-fluid rounded-top" alt="Category image" />
+
+          <h5>{{c.cat_name}}</h5>
+
+        </a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===== COURSES ===== -->
+<div class="container-fluid p-lg-5 section-space section-alt reveal-on-scroll">
+
+  <div class="d-flex justify-content-between align-items-end flex-wrap mb-4">
+    <div>
+      <h2 class="section-title">Trending Courses</h2>
+      <p class="section-sub">
+        Discover the most popular courses chosen by thousands of learners.
+      </p>
+    </div>
+
+    <a [routerLink]="'/courses'" class="view-all-link">
+      View All <i class="bi bi-arrow-right"></i>
+    </a>
+  </div>
+
+  <div class="row">
+
+    <div *ngIf="course.length === 0" class="text-center p-5">
+      <h4>No Courses Available</h4>
+      <p class="text-muted">Try searching something else.</p>
+    </div>
+
+    <div class="col-lg-3 col-md-6 mt-3" *ngFor="let cu of course | search:searchText">
+
+      <div class="course-card" [routerLink]="['/explore', cu._id]">
+
+        <div class="course-thumb">
+          <img [src]="'http://localhost:3000/upload/' + cu.image" class="course-img">
+          <div class="badge-premium">New</div>
+        </div>
+
+        <div class="course-body">
+          <h3 class="course-title">{{cu.title}}</h3>
+
+          <p class="course-instructor">
+            By {{ cu.instructor?.username || 'GKG Expert' }}
+          </p>
+
+          <p class="course-desc text-muted">
+            Learn practical skills with real-world projects.
+          </p>
+
+          <div class="rating-row">
+            <span class="stars">
+              <i class="bi bi-star-fill"></i> 4.8
+            </span>
+            <span class="reviews">(125k learners)</span>
+          </div>
+        </div>
+
+        <div class="course-footer-static">
+          <div class="price-box">
+            <span class="currency">₹</span>
+            <span class="amount">{{cu.price}}</span>
+          </div>
+
+          <!-- NOT PURCHASED -->
+          <button *ngIf="!isPurchased(cu._id)" class="btn-purchase-always"
+            (click)="$event.stopPropagation(); addToCart(cu._id)">
+            Purchase Now
+          </button>
+
+          <!-- PURCHASED -->
+          <button *ngIf="isPurchased(cu._id)" class="btn btn-success"
+            (click)="$event.stopPropagation(); startLearning(cu._id)">
+            Start Learning
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== TRUST ===== -->
+<div class="container section-space reveal-on-scroll">
+
+  <div class="row align-items-center">
+
+    <div class="col-md-4">
+      <h3 class="fw-bold text-primary-custom">
+        Why learners love GKG
+      </h3>
+
+      <p class="text-secondary mt-2">
+        "The teaching quality and community are unmatched."
+      </p>
+
+      <p class="fw-semibold">— Happy Learner</p>
+    </div>
+
+    <div class="col-md-8">
+      <div class="d-flex gap-5 flex-wrap justify-content-md-end">
+
+        <div>
+          <div class="stat-number-lg">680+</div>
+          <div class="stat-label">courses</div>
+        </div>
+
+        <div>
+          <div class="stat-number-lg">1.7M</div>
+          <div class="stat-label">learners</div>
+        </div>
+
+        <div>
+          <div class="stat-number-lg">85+</div>
+          <div class="stat-label">countries</div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>

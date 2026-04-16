@@ -1,0 +1,84 @@
+<div class="edit-container py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-6">
+        <div class="edit-card shadow-sm border-0 rounded-4 overflow-hidden bg-white">
+          <div class="edit-header p-4 bg-white border-bottom d-flex align-items-center justify-content-between">
+            <div>
+              <h4 class="fw-bold text-dark mb-0">Update Category</h4>
+              <p class="text-muted small mb-0">Modify category details and branding</p>
+            </div>
+            <div class="category-id-badge">ID: {{ id.slice(-6) }}</div>
+          </div>
+
+          <div class="card-body p-4">
+            <form [formGroup]="frmGrp" (ngSubmit)="onUpdate()">
+              
+              <div class="form-group mb-4">
+                <label class="form-label fw-semibold text-secondary">Category Name</label>
+                <div class="input-group-custom">
+                  <i class="bi bi-tag text-muted"></i>
+                  <input
+                    type="text"
+                    formControlName="cat_name"
+                    class="form-control border-0 bg-light p-3 ps-5 rounded-3"
+                    placeholder="e.g. Graphic Design"
+                  />
+                </div>
+                <app-custom-validation [control]="frmGrp.get('cat_name')"></app-custom-validation>
+              </div>
+
+              <div class="image-management-box p-4 rounded-4 mb-4 border border-dashed text-center">
+                <div class="row align-items-center">
+                  <div class="col-6">
+                    <label class="small text-muted d-block mb-2">Active Asset</label>
+                    <div class="image-preview-wrapper mx-auto shadow-sm">
+                      <img
+                        *ngIf="oldImage"
+                        [src]="'http://localhost:3000/upload/' + oldImage"
+                        alt="Current"
+                      />
+                    </div>
+                  </div>
+                  
+                  <div class="col-6">
+                    <label class="small text-muted d-block mb-2">New Preview</label>
+                    <div class="image-preview-wrapper mx-auto border-dashed shadow-sm">
+                      <img *ngIf="newImagePreview" [src]="newImagePreview" alt="New Preview" />
+                      <div *ngIf="!newImagePreview" class="empty-preview d-flex align-items-center justify-content-center h-100">
+                        <i class="bi bi-image text-muted opacity-25 fs-2"></i>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-4">
+                  <label for="file-upload" class="btn btn-outline-primary btn-sm rounded-pill px-4">
+                    <i class="bi bi-cloud-arrow-up me-2"></i>Choose New Icon
+                  </label>
+                  <input
+                    id="file-upload"
+                    type="file"
+                    class="d-none"
+                    (change)="onFileChange($event)"
+                    accept="image/*"
+                  />
+                  <p class="extra-small text-muted mt-2" *ngIf="selectedFile">Selected: {{ selectedFile.name }}</p>
+                </div>
+              </div>
+
+              <div class="d-flex gap-2">
+                <button type="submit" [disabled]="frmGrp.invalid || isSubmitting" class="btn btn-primary flex-grow-1 py-3 rounded-3 shadow-sm d-flex align-items-center justify-content-center">
+                  <span *ngIf="!isSubmitting">Save Changes</span>
+                  <div *ngIf="isSubmitting" class="spinner-border spinner-border-sm me-2"></div>
+                </button>
+                <a routerLink="/admin/showcategory" class="btn btn-light py-3 px-4 rounded-3 border">Cancel</a>
+              </div>
+
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

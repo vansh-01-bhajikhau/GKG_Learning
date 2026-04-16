@@ -1,0 +1,68 @@
+<div class="admin-page-content py-4 px-3 px-lg-5">
+  <div class="container-fluid">
+
+    <div class="row align-items-center mb-4 g-3">
+      <div class="col-md-6">
+        <h2 class="fw-bold text-dark mb-1">Categories</h2>
+        <p class="text-muted small mb-0">Organize and manage your course topics</p>
+      </div>
+      <div class="col-md-6 text-md-end">
+        <a routerLink="/admin/addcategory" class="btn btn-primary btn-lg rounded-pill px-4 shadow-sm fw-bold">
+          <i class="bi bi-plus-lg me-2"></i>Add New Category
+        </a>
+      </div>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0 custom-category-table">
+            <thead>
+              <tr>
+                <th class="ps-4 py-3">#</th>
+                <th class="py-3">Category Preview</th>
+                <th class="py-3">Category Name</th>
+                <th class="py-3 text-end pe-4">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let category of categories; let i = index">
+                <td class="ps-4">
+                  <span class="text-muted fw-medium">{{ i + 1 }}</span>
+                </td>
+                <td>
+                  <div class="cat-image-wrapper">
+                    <img [src]="'http://localhost:3000/upload/' + category.cat_pic" class="rounded-3 shadow-sm border"
+                      alt="category image" />
+                  </div>
+                </td>
+                <td>
+                  <span class="fw-bold text-dark fs-6">{{ category.cat_name }}</span>
+                </td>
+
+                <td class="pe-4 text-end">
+                  <div class="d-flex justify-content-end gap-2">
+                    <a [routerLink]="['/admin/updatecat/' + category._id]" class="btn btn-action btn-soft-success"
+                      title="Edit Category">
+                      <i class="bi bi-pencil-square"></i>
+                    </a>
+                    <button class="btn btn-action btn-soft-danger" (click)="deleteCategory(category._id)"
+                      title="Delete Category">
+                      <i class="bi bi-trash3"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div *ngIf="categories.length === 0" class="text-center py-5">
+        <i class="bi bi-folder2-open display-1 text-muted opacity-25"></i>
+        <p class="mt-3 text-muted">No categories found. Start by adding one!</p>
+      </div>
+    </div>
+
+  </div>
+</div>

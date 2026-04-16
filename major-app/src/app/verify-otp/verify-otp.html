@@ -1,0 +1,53 @@
+<div class="gkg-auth-wrapper">
+  <div class="container mt-4">
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-8 col-lg-5">
+
+        <div class="gkg-card">
+          <div class="card-inner">
+
+            <div class="brand-header mb-4 text-center">
+              <div class="brand-icon-circle accent-blue">
+                <i class="bi bi-patch-check-fill text-white"></i>
+              </div>
+              <h2 class="auth-title">Verify Identity</h2>
+              <p class="auth-subtitle">
+                We've sent a 6-digit code to <br>
+                <strong class="text-dark">{{ displayEmail }}</strong>
+              </p>
+            </div>
+
+            <form (ngSubmit)="verifyOtp()">
+
+              <div class="otp-container mb-4 justy-content-center">
+                <label class="gkg-label text-center d-block mb-3">Enter Verification Code</label>
+                <div class="otp-input-group">
+                  <input type="text" class="gkg-control otp-main-input" [(ngModel)]="otp" name="otp"
+                    placeholder="000000" maxlength="6" autocomplete="one-time-code">
+                </div>
+              </div>
+
+              <button type="submit" class="btn-gkg-primary w-100 mb-4" [disabled]="otp.length < 6 || isLoading">
+                <span *ngIf="!isLoading">VERIFY & PROCEED</span>
+                <span *ngIf="isLoading">VALIDATING...</span>
+                <i class="bi" [ngClass]="isLoading ? 'bi-arrow-repeat spin' : 'bi-shield-lock-fill'"></i>
+              </button>
+
+              <div class="text-center">
+                <p class="help-text">
+                  Didn't receive the code?
+                  <button type="button" class="btn-link-gkg" (click)="resendOtp()">Resend Code</button>
+                </p>
+                <a routerLink="/forget_password" class="back-link">
+                  <i class="bi bi-pencil-square"></i> Change Email
+                </a>
+              </div>
+
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

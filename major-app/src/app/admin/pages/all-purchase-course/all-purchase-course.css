@@ -1,0 +1,76 @@
+/* Container styling for a clean layout */
+.container {
+  background-color: #ffffff;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* Table Enhancements */
+.table {
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  border: none !important;
+}
+
+/* Header Styling */
+.table-dark {
+  background-color: #2c3e50 !important;
+  border: none;
+}
+
+.table-dark th {
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  padding: 15px;
+  border: none;
+}
+
+/* Cell Styling */
+.table td {
+  vertical-align: middle;
+  padding: 12px 15px;
+  color: #444;
+  border-color: #f1f1f1;
+}
+
+/* Hover Effect */
+.table-striped tbody tr:hover {
+  background-color: #f8f9fa;
+  transition: background-color 0.3s ease;
+}
+
+/* Styling for nested course lists */
+.course-item {
+  font-size: 0.9rem;
+  padding: 2px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.course-item:last-child {
+  border-bottom: none;
+}
+
+/* ID text should be subtle */
+.text-id {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.8rem;
+  color: #888;
+}
+
+/* Success amount badge feel */
+.text-success {
+  color: #27ae60 !important;
+  font-size: 1.1rem;
+}
+
+/* Empty state styling */
+.text-center h5 {
+  color: #95a5a6;
+  font-weight: 400;
+  margin-top: 2rem;
+}

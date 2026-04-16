@@ -1,0 +1,59 @@
+<nav class="navbar navbar-expand-lg fixed-top modern-solid-nav">
+  <div class="container">
+
+    <a class="navbar-brand" routerLink="/">
+      GKG<span class="dot">.</span>
+    </a>
+
+    <button class="navbar-toggler custom-toggler" type="button" (click)="isMobileMenuOpen = !isMobileMenuOpen">
+      <div class="hamburger-box" [class.active]="isMobileMenuOpen">
+        <span class="hamburger-inner"></span>
+      </div>
+    </button>
+
+    <div class="collapse navbar-collapse" [class.show]="isMobileMenuOpen">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/" routerLinkActive="active-link"
+            [routerLinkActiveOptions]="{exact: true}">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/courses" routerLinkActive="active-link">Explore</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/about" routerLinkActive="active-link">Our Story</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/contact" routerLinkActive="active-link">Contact Us</a>
+        </li>
+        <li class="nav-item" *ngIf="isLoggedIn">
+          <a class="nav-link" routerLink="/mycourse" routerLinkActive="active-link">My Learning</a>
+        </li>
+      </ul>
+
+      <div class="d-flex align-items-center auth-section">
+        <ng-container *ngIf="!isLoggedIn">
+          <a routerLink="/login" class="btn btn-login">Login</a>
+          <a routerLink="/register" class="btn btn-join">Join Now</a>
+        </ng-container>
+
+        <ng-container *ngIf="isLoggedIn">
+          <a routerLink="/showcart" class="cart-icon me-4">
+            <i class="bi bi-bag"></i>
+            <span class="cart-dot"></span>
+          </a>
+
+          <div class="user-control">
+            <div class="user-avatar">{{ userName?.charAt(0) }}</div>
+            <span class="user-name d-none d-lg-inline">{{ userName }}</span>
+            <button class="btn-logout" (click)="logout()">
+              <i class="bi bi-box-arrow-right"></i>
+            </button>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="navbar-placeholder"></div>

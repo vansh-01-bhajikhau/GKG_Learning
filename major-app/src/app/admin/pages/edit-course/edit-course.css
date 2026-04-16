@@ -1,0 +1,56 @@
+/* Custom subtle background for the page */
+body {
+  background-color: #f8f9fa;
+  font-family: 'Inter', sans-serif; /* Modern font recommendation */
+}
+
+/* Card Improvements */
+.card {
+  transition: transform 0.2s ease;
+}
+
+/* Custom form styling */
+.form-control:focus, .form-select:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.1) !important;
+}
+
+/* Media Upload Aesthetic */
+.media-upload-wrapper {
+  background: #fdfdfd;
+  padding: 1rem;
+  border-radius: 12px;
+  border: 2px dashed #e9ecef;
+  transition: all 0.3s ease;
+}
+
+.media-upload-wrapper:hover {
+  border-color: #dee2e6;
+  background-color: #fff;
+}
+
+.img-thumbnail {
+  max-height: 140px;
+  width: auto;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Dashed border for video placeholder */
+.border-dashed {
+  border-style: dashed !important;
+  border-width: 2px !important;
+  color: #6c757d;
+  background-color: #f8f9fa;
+}
+
+/* Button hover effect */
+.transition-all {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-primary:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3) !important;
+}

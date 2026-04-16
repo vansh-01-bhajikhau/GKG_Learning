@@ -1,0 +1,174 @@
+<div class="register-card mt-3">
+    <div class="row justify-content-center">
+
+        <!-- LEFT SIDE -->
+        <div class="col-lg-6 d-flex align-items-stretch">
+            <div class="brand-section w-100">
+                <div class="brand-icon">
+                    <i class="bi bi-mortarboard-fill"></i>
+                </div>
+                <h2>GKG</h2>
+                <div class="gk-tagline">Gain Knowledge and Growth · learn without limits</div>
+
+                <p style="font-weight: 300; opacity: 0.9; line-height: 1.5; max-width: 90%;">
+                    Join a global community of learners. Access 500+ expert-led courses,
+                    interactive paths, and professional certificates.
+                </p>
+
+                <ul class="feature-list">
+                    <li><i class="bi bi-check-circle-fill"></i> AI-powered study planner</li>
+                    <li><i class="bi bi-bar-chart-fill"></i> Real-time skill analytics</li>
+                    <li><i class="bi bi-people-fill"></i> Peer collaboration & forums</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE FORM -->
+        <div class="col-lg-6 d-flex align-items-stretch">
+            <div class="form-side w-100">
+
+                <h3>Create account</h3>
+                <p class="lead">Join GK and start your learning journey</p>
+
+                <!-- FORM START -->
+                <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+                    <!-- Username -->
+                    <div class="form-floating mb-3">
+                        <input type="text" class="form-control" formControlName="username" placeholder="johndoe">
+                        <label><i class="bi bi-person me-2"></i>Username</label>
+
+                        <div class="text-danger mt-1" *ngIf="submitted && registerForm.get('username')?.errors">
+                            <small *ngIf="registerForm.get('username')?.errors?.['required']">
+                                Username is required
+                            </small>
+                            <small *ngIf="registerForm.get('username')?.errors?.['minlength']">
+                                Minimum 3 characters required
+                            </small>
+                        </div>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="form-floating mb-3">
+                        <input type="email" class="form-control" formControlName="email" placeholder="name@example.com">
+                        <label><i class="bi bi-envelope me-2"></i>Email address</label>
+
+                        <div class="text-danger mt-1" *ngIf="submitted && registerForm.get('email')?.errors">
+                            <small *ngIf="registerForm.get('email')?.errors?.['required']">
+                                Email is required
+                            </small>
+                            <small *ngIf="registerForm.get('email')?.errors?.['email']">
+                                Invalid email format
+                            </small>
+                        </div>
+                    </div>
+
+                    <!-- Mobile -->
+                    <div class="form-floating mb-3">
+                        <input type="tel" class="form-control" formControlName="mobile" placeholder="9876543210">
+                        <label><i class="bi bi-phone me-2"></i>Mobile number</label>
+
+                        <div class="text-danger mt-1" *ngIf="submitted && registerForm.get('mobile')?.errors">
+                            <small *ngIf="registerForm.get('mobile')?.errors?.['required']">
+                                Mobile number is required
+                            </small>
+                            <small *ngIf="registerForm.get('mobile')?.errors?.['pattern']">
+                                Enter valid 10-digit number
+                            </small>
+                        </div>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <select formControlName="role" class="form-control">
+                            <option value="" disabled selected>Select Role</option>
+                            <option value="learning">Learning</option>
+                            <option value="instructor">Instructor</option>
+                        </select>
+
+                        <label><i class="bi bi-person me-2"></i>Role</label>
+
+                        <!-- ✅ Correct Error Message -->
+                        <div class="text-danger mt-1" *ngIf="submitted && registerForm.get('role')?.errors">
+
+                            <small *ngIf="registerForm.get('role')?.errors?.['required']">
+                                Role is required
+                            </small>
+
+                        </div>
+                    </div>
+                    <!-- Password -->
+                    <div class="form-floating mb-3">
+                        <input type="password" class="form-control" formControlName="password" placeholder="Password">
+                        <label><i class="bi bi-lock me-2"></i>Password</label>
+
+                        <div class="text-danger mt-1" *ngIf="submitted && registerForm.get('password')?.errors">
+                            <small *ngIf="registerForm.get('password')?.errors?.['required']">
+                                Password is required
+                            </small>
+                            <small *ngIf="registerForm.get('password')?.errors?.['minlength']">
+                                Minimum 8 characters required
+                            </small>
+                        </div>
+                    </div>
+
+                    <!-- Confirm Password -->
+                    <div class="form-floating mb-2">
+                        <input type="password" class="form-control" formControlName="confirmPassword"
+                            placeholder="Confirm password">
+                        <label><i class="bi bi-check-circle me-2"></i>Confirm password</label>
+
+                        <div class="text-danger mt-1" *ngIf="submitted && registerForm.get('confirmPassword')?.errors">
+                            <small *ngIf="registerForm.get('confirmPassword')?.errors?.['required']">
+                                Confirm password is required
+                            </small>
+                            <small *ngIf="registerForm.get('confirmPassword')?.errors?.['mismatch']">
+                                Passwords do not match
+                            </small>
+                        </div>
+                    </div>
+
+                    <!-- Password Hint -->
+                    <div class="password-hint mb-3">
+                        <i class="bi bi-info-circle"></i>
+                        Use 8+ characters with at least one number
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn btn-register w-100">
+                        Create account
+                        <i class="bi bi-arrow-right-short" style="font-size: 1.5rem; vertical-align: middle;"></i>
+                    </button>
+
+                </form>
+                <!-- FORM END -->
+
+                <!-- Divider -->
+                <div class="divider my-4">
+                    <span class="divider-line"></span>
+                    <span>or sign up with</span>
+                    <span class="divider-line"></span>
+                </div>
+
+                <!-- Social Buttons -->
+                <div class="social-buttons">
+                    <a href="#" class="social-btn">
+                        <i class="bi bi-google"></i> Google
+                    </a>
+                    <a href="#" class="social-btn">
+                        <i class="bi bi-linkedin"></i> LinkedIn
+                    </a>
+                    <a href="#" class="social-btn">
+                        <i class="bi bi-github"></i> GitHub
+                    </a>
+                </div>
+
+                <!-- Login Link -->
+                <p class="login-text mt-3">
+                    Already have an account?
+                    <a routerLink="/login">Log in →</a>
+                </p>
+
+            </div>
+        </div>
+    </div>
+</div>

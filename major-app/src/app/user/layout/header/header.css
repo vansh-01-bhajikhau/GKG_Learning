@@ -1,0 +1,212 @@
+:host {
+  --nav-bg: #1e3a3f;
+  --gold: #e8c37b;
+  --gold-dark: #d4ae62;
+  --nav-text: rgba(255, 255, 255, 0.85);
+  --border-light: rgba(255, 255, 255, 0.1);
+}
+
+.modern-solid-nav {
+  background: var(--nav-bg) !important;
+  padding: 0.85rem 0;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  border-bottom: 1px solid var(--border-light);
+  transition: all 0.3s ease;
+}
+
+/* Brand */
+.navbar-brand {
+  font-weight: 800;
+  font-size: 1.6rem;
+  color: #fff !important;
+  letter-spacing: -0.5px;
+}
+
+.navbar-brand .dot {
+  color: var(--gold);
+}
+
+/* Nav Links */
+.navbar-nav .nav-link {
+  position: relative;
+  padding: 0.5rem 0;
+  /* Adjust vertical padding */
+  margin: 0 1rem;
+  /* Space between items */
+  color:white;
+  /* Your base color */
+  transition: color 0.3s ease;
+}
+
+.navbar-nav .nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 50%;
+  /* Start from the center */
+  background-color: #e8c37b;
+  /* Change to your brand color */
+  transition: all 0.3s ease-in-out;
+  transform: translateX(-50%);
+}
+
+.navbar-nav .nav-link:hover::after {
+  width: 100%;
+}
+
+/* 4. Active Link State (Angular specific) */
+/* Keep the underline full when the route is active */
+.navbar-nav .nav-link.active-link::after {
+  width: 100%;
+  background-color: #e8c37b;; 
+}
+
+.navbar-nav .nav-link:hover {
+  color: #e8c37b;;
+}
+
+/* Login/Signup Buttons */
+.btn-login {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  margin-right: 1.5rem;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  opacity: 0.85; /* Slightly faded by default */
+}
+
+.btn-login:hover {
+  opacity: 1; /* Full brightness on hover */
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
+  transform: translateY(-1px); /* Micro-lift */
+}
+.btn-join {
+  background: var(--gold);
+  color: var(--nav-bg) !important;
+  font-weight: 700;
+  padding: 0.6rem 1.5rem;
+  border-radius: 8px;
+  border: none;
+  transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.btn-join:hover {
+  background: #fff;
+  transform: scale(1.05);
+}
+
+/* User Profile Pill */
+.user-control {
+  background: rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  padding: 5px 6px 5px 12px;
+  border-radius: 50px;
+  border: 1px solid var(--border-light);
+}
+
+.user-avatar {
+  width: 30px;
+  height: 30px;
+  background: var(--gold);
+  color: var(--nav-bg);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.75rem;
+  margin-right: 10px;
+}
+
+.user-name {
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-right: 15px;
+}
+
+.btn-logout {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  transition: 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-logout:hover {
+  background: #ff5e5e;
+  color: white;
+}
+
+/* Cart Styles */
+.cart-icon {
+  color: white;
+  font-size: 1.3rem;
+  position: relative;
+  display: flex;
+}
+
+.cart-dot {
+  position: absolute;
+  top: -2px;
+  right: -5px;
+  width: 8px;
+  height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+  border: 2px solid var(--nav-bg);
+}
+
+/* Hamburger Toggler */
+.custom-toggler {
+  border: none;
+}
+
+.hamburger-inner,
+.hamburger-inner::before,
+.hamburger-inner::after {
+  width: 24px;
+  height: 2px;
+  background-color: #fff;
+  display: block;
+  transition: 0.3s;
+}
+
+.hamburger-inner {
+  position: relative;
+}
+
+.hamburger-inner::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+}
+
+.hamburger-inner::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+}
+
+/* Responsive Placeholder */
+.navbar-placeholder {
+  height: 75px;
+}
+
+@media (max-width: 991px) {
+  .navbar-collapse {
+    background: #14282b;
+    margin-top: 15px;
+    padding: 20px;
+    border-radius: 12px;
+  }
+}

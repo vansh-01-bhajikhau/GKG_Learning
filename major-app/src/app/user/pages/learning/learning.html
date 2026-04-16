@@ -1,0 +1,235 @@
+<div class="container-fluid p-0">
+  <div class="player-wrapper">
+
+    <!-- TOP NAV -->
+    <header class="player-header">
+
+      <div class="header-left">
+        <div class="course-badge">
+          <span class="badge-dot"></span>
+          LIVE COURSE
+        </div>
+        <div class="header-divider"></div>
+        <div class="header-text">
+          <span class="lesson-label">
+            <i class="bi bi-collection-play"></i>
+            Lesson {{ activeLectureIndex + 1 }} of {{ lectures.length }}
+          </span>
+          <h2 class="lesson-title">{{ selectedLecture.title }}</h2>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="progress-wrapper">
+          <div class="progress-stats">
+            <span class="progress-text">{{ progress | number:'1.0-0' }}%</span>
+            <span class="progress-label">completed</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" [style.width.%]="progress">
+              <span class="progress-glow"></span>
+            </div>
+          </div>
+          <div class="lecture-count">
+            <i class="bi bi-check2-circle"></i>
+            {{ activeLectureIndex }} / {{ lectures.length }} done
+          </div>
+        </div>
+      </div>
+
+    </header>
+
+
+    <div class="layout">
+
+      <!-- VIDEO AREA -->
+      <main class="video-area">
+
+        <!-- VIDEO PLAYER -->
+        <div class="video-container" #videoContainer [class.is-playing]="isPlaying"
+          [class.controls-visible]="controlsVisible">
+
+          <video #videoPlayer (timeupdate)="updateProgress()" (loadedmetadata)="updateProgress()"
+            (ended)="onVideoEnded()" (click)="togglePlay()" (mousemove)="showControls()" (mouseleave)="hideControls()">
+          </video>
+
+          <!-- PLAY OVERLAY -->
+          <div class="play-overlay" (click)="togglePlay()">
+            <div class="play-overlay-ring"></div>
+            <i class="bi" [ngClass]="isPlaying ? 'bi-pause-fill' : 'bi-play-fill'"></i>
+          </div>
+
+          <!-- CONTROLS BAR -->
+          <div class="controls" (mousemove)="showControls()" (mouseleave)="hideControls()">
+
+            <!-- PROGRESS SEEKBAR -->
+            <div class="seekbar-wrapper">
+              <input type="range" class="seekbar" [value]="progress" min="0" max="100" step="0.1"
+                (input)="seek($event)">
+              <div class="seekbar-fill" [style.width.%]="progress"></div>
+            </div>
+
+            <!-- BOTTOM CONTROLS -->
+            <div class="controls-bottom">
+
+              <div class="controls-left">
+                <!-- PLAY / PAUSE -->
+                <button class="ctrl-btn play-btn" (click)="togglePlay()" [title]="isPlaying ? 'Pause' : 'Play'">
+                  <i class="bi" [ngClass]="isPlaying ? 'bi-pause-fill' : 'bi-play-fill'"></i>
+                </button>
+
+                <!-- SKIP BACK -->
+                <button class="ctrl-btn skip-btn" (click)="skipBack()" title="Rewind 10s">
+                  <i class="bi bi-skip-backward-fill"></i>
+                  <span class="skip-label">10</span>
+                </button>
+
+                <!-- SKIP FORWARD -->
+                <button class="ctrl-btn skip-btn" (click)="skipForward()" title="Forward 10s">
+                  <i class="bi bi-skip-forward-fill"></i>
+                  <span class="skip-label">10</span>
+                </button>
+
+                <!-- VOLUME -->
+                <div class="volume-group">
+                  <button class="ctrl-btn" (click)="toggleMute()" title="Mute">
+                    <i class="bi" [ngClass]="isMuted ? 'bi-volume-mute-fill' : 'bi-volume-up-fill'"></i>
+                  </button>
+                  <div class="volume-slider-wrap">
+                    <input type="range" class="volume-slider" min="0" max="1" step="0.01" [value]="volume"
+                      (input)="changeVolume($event)">
+                    <div class="volume-fill" [style.width.%]="volume * 100"></div>
+                  </div>
+                </div>
+
+                <!-- TIME -->
+                <span class="time-display">
+                  <span class="time-current">{{ formatTime(currentTime) }}</span>
+                  <span class="time-sep">/</span>
+                  <span class="time-total">{{ formatTime(duration) }}</span>
+                </span>
+              </div>
+
+              <div class="controls-right">
+                <!-- PLAYBACK SPEED -->
+                <div class="speed-group">
+                  <button class="ctrl-btn speed-btn" (click)="toggleSpeedMenu()">
+                    {{ playbackRate }}x
+                  </button>
+                  <div class="speed-menu" [class.open]="speedMenuOpen">
+                    <button *ngFor="let s of speeds" (click)="setSpeed(s)" [class.active]="playbackRate === s">{{ s
+                      }}x</button>
+                  </div>
+                </div>
+
+                <!-- QUALITY -->
+                <button class="ctrl-btn icon-btn" title="Settings">
+                  <i class="bi bi-gear"></i>
+                </button>
+
+                <!-- FULLSCREEN -->
+                <button class="ctrl-btn icon-btn" (click)="toggleFullscreen()" title="Fullscreen">
+                  <i class="bi" [ngClass]="isFullscreen ? 'bi-fullscreen-exit' : 'bi-fullscreen'"></i>
+                </button>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- LOADING SPINNER -->
+          <div class="video-loader" *ngIf="isBuffering">
+            <div class="spinner-ring"></div>
+          </div>
+
+        </div>
+
+
+        <!-- LESSON INFO -->
+        <div class="lesson-info">
+
+          <div class="lesson-info-header">
+            <div class="lesson-meta">
+              <span class="meta-tag">
+                <i class="bi bi-clock"></i>
+                {{ formatTime(duration) }} min
+              </span>
+              <span class="meta-tag">
+                <i class="bi bi-camera-video"></i>
+                HD Video
+              </span>
+              <span class="meta-tag">
+                <i class="bi bi-file-text"></i>
+                Resources
+              </span>
+            </div>
+
+            <button class="btn-complete" (click)="markAsComplete()" [class.completed]="isCompleted">
+              <i class="bi" [ngClass]="isCompleted ? 'bi-check-circle-fill' : 'bi-circle'"></i>
+              {{ isCompleted ? 'Completed' : 'Mark as Complete' }}
+            </button>
+          </div>
+
+          <div class="lesson-body">
+            <h3 class="lesson-body-title">{{ selectedLecture.title }}</h3>
+            <p class="lesson-body-desc">
+              This lecture will help you understand the concept step-by-step with practical examples and real-world
+              applications.
+            </p>
+          </div>
+
+        </div>
+
+      </main>
+
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+
+        <div class="sidebar-header">
+          <h3 class="sidebar-title text-primary">Course Content</h3>
+          <span class="sidebar-count text-primary">{{ lectures.length }} lessons</span>
+        </div>
+
+        <div class="lecture-list">
+          <div class="lecture-item" *ngFor="let lecture of lectures; let i = index" (click)="selectLecture(i)"
+            [ngClass]="{
+              active: i === activeLectureIndex,
+              completed: i < activeLectureIndex
+            }">
+
+            <div class="lecture-status">
+              <div class="status-icon" [ngClass]="{
+                'icon-active': i === activeLectureIndex,
+                'icon-done': i < activeLectureIndex
+              }">
+                <i class="bi" [ngClass]="
+                  i < activeLectureIndex ? 'bi-check2' :
+                  i === activeLectureIndex ? 'bi-play-fill' :
+                  'bi-lock'
+                "></i>
+              </div>
+              <div class="lecture-connector " *ngIf="i < lectures.length - 1"></div>
+            </div>
+
+            <div class="lecture-details ">
+              <span class="lecture-number text-primary">Lesson {{ i + 1 }}</span>
+              <span class="lecture-title text-primary">{{ lecture.title }}</span>
+              <span class="lecture-duration" *ngIf="lecture.duration">
+                <i class="bi bi-clock"></i>
+                {{ formatTime(lecture.duration) }}
+              </span>
+            </div>
+
+            <div class="lecture-arrow">
+              <i class="bi bi-chevron-right"></i>
+            </div>
+
+          </div>
+        </div>
+
+      </aside>
+
+    </div>
+
+  </div>
+</div>

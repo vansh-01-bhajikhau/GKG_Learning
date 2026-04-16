@@ -1,0 +1,53 @@
+<div class="chatbot-icon" (click)="toggleChat()">
+  <i class="fas fa-robot"></i>
+</div>
+
+<div class="chat-container" *ngIf="isOpen">
+
+  <!-- HEADER -->
+  <div class="chat-header">
+    <div class="chat-header-content">
+      <i class="fas fa-graduation-cap"></i>
+      <span>GKG Support</span>
+    </div>
+    <button class="close-btn" (click)="toggleChat()">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+
+  <!-- BODY -->
+  <div class="chat-body" #chatBody>
+    <div *ngFor="let msg of messages"
+         [class]="msg.sender === 'You' ? 'message user-message' : 'message bot-message'">
+
+      <div class="message-content">
+        <strong>{{ msg.sender }}:</strong>
+        <span [innerHTML]="formatMessage(msg.text)"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK REPLIES -->
+  <div class="quick-replies" *ngIf="messages.length === 1">
+    <p class="quick-replies-title">Quick Questions:</p>
+    <button *ngFor="let reply of quickReplies"
+            class="quick-reply-btn"
+            (click)="sendQuickReply(reply)">
+      {{ reply }}
+    </button>
+  </div>
+
+  <!-- INPUT -->
+  <div class="chat-input">
+    <input
+      [(ngModel)]="userMessage"
+      (keyup.enter)="sendMessage()"
+      class="message-input"
+      placeholder="Ask about courses..." />
+
+    <button class="send-btn" (click)="sendMessage()">
+      <i class="fas fa-paper-plane"></i>
+    </button>
+  </div>
+
+</div>

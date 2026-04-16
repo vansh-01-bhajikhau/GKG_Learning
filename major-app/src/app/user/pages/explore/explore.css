@@ -1,0 +1,199 @@
+
+    /* ---- explore header (course overview) ---- */
+    .explore-header {
+      background: linear-gradient(135deg, #f9f2e9 0%, #f0e5d8 100%);
+      padding: 3rem 0;
+      border-bottom: 1px solid #ddd2c5;
+    }
+    .course-badge {
+      background: #e8c37b;
+      color: #1e3a3f;
+      border-radius: 40px;
+      padding: 0.3rem 1.2rem;
+      font-weight: 600;
+      font-size: 0.8rem;
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+    .explore-header h1 {
+      font-weight: 800;
+      color: #1e3a3f;
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+    }
+    .instructor-meta {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      color: #4d5c5e;
+    }
+    .rating-large {
+      color: #e8b551;
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+    .rating-large span {
+      color: #6a7c7e;
+      font-weight: 400;
+    }
+
+    /* ---- main content grid ---- */
+    .course-details {
+      padding: 3rem 0;
+    }
+    .course-description {
+      background: white;
+      border-radius: 2.5rem;
+      padding: 2.5rem;
+      border: 1px solid #ebddd1;
+      box-shadow: 0 20px 30px -18px #bba88f;
+    }
+    .section-title-sm {
+      font-weight: 700;
+      color: #1e3a3f;
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .learning-list {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+    .learning-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      color: #4d5c5e;
+    }
+    .learning-list i {
+      color: #e8c37b;
+      font-size: 1.2rem;
+    }
+
+    /* ---- curriculum accordion (modern) ---- */
+    .curriculum-section {
+      background: white;
+      border-radius: 2.5rem;
+      padding: 2.5rem;
+      border: 1px solid #ebddd1;
+      margin-top: 2rem;
+    }
+    .accordion-item {
+      border: none;
+      background: transparent;
+    }
+    .accordion-button {
+      background: #f9f5f0;
+      border-radius: 1.5rem !important;
+      color: #1e3a3f;
+      font-weight: 600;
+      padding: 1.2rem 1.5rem;
+    }
+    .accordion-button:not(.collapsed) {
+      background: #e8c37b;
+      color: #1e3a3f;
+    }
+    .accordion-button:focus {
+      box-shadow: none;
+    }
+    .lecture-item {
+      display: flex;
+      align-items: center;
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid #eee5db;
+    }
+    .lecture-item:last-child {
+      border-bottom: none;
+    }
+    .lecture-icon {
+      color: #e8c37b;
+      margin-right: 1rem;
+    }
+    .lecture-duration {
+      margin-left: auto;
+      color: #8a9ca5;
+    }
+
+    /* ---- instructor card (sidebar) ---- */
+    .instructor-sidebar {
+      background: white;
+      border-radius: 2.5rem;
+      padding: 2rem;
+      border: 1px solid #ebddd1;
+      box-shadow: 0 20px 30px -18px #bba88f;
+      position: sticky;
+      top: 2rem;
+    }
+    .instructor-img-large {
+      width: 100px;
+      height: 100px;
+      border-radius: 60px;
+      background: #e0d6ca;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: #1e3a3f;
+      margin-bottom: 1rem;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .stat-box {
+      background: #f9f5f0;
+      border-radius: 1.5rem;
+      padding: 1rem;
+      text-align: center;
+    }
+    .stat-box .number {
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: #1e3a3f;
+    }
+    .stat-box .label {
+      color: #6a7c7e;
+      font-size: 0.8rem;
+    }
+    .price-large {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #1e3a3f;
+      margin: 1rem 0;
+    }
+    .btn-enroll-now {
+      background: #1e3a3f;
+      color: white;
+      border-radius: 60px;
+      padding: 1rem;
+      font-weight: 600;
+      width: 100%;
+      border: none;
+      transition: 0.2s;
+    }
+    .btn-enroll-now:hover {
+      background: #2a5057;
+    }
+    .btn-wishlist {
+      background: transparent;
+      border: 1.5px solid #1e3a3f;
+      border-radius: 60px;
+      padding: 0.8rem;
+      font-weight: 500;
+      width: 100%;
+      margin-top: 0.8rem;
+    }
+    .btn-wishlist:hover {
+      background: #1e3a3f;
+      color: white;
+    }
+
+    @media (max-width: 991px) {
+      .explore-header h1 { font-size: 2.2rem; }
+      .learning-list { grid-template-columns: 1fr; }
+    }

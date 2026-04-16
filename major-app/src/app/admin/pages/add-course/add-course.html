@@ -1,0 +1,127 @@
+<div class="admin-page-wrapper py-5 min-vh-100">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-xl-10">
+
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-5 gap-3">
+          <div>
+            <h2 class="display-6 fw-bold text-gradient mb-1">Create New Course</h2>
+            <p class="text-muted fs-5 mb-0">Transform your knowledge into a structured learning path.</p>
+          </div>
+          <a routerLink="/admin/showcourse" class="btn btn-light rounded-pill shadow-sm px-4 py-2 border">
+            <i class="bi bi-arrow-left me-2"></i>Back to Dashboard
+          </a>
+        </div>
+
+        <form [formGroup]="courseForm" (ngSubmit)="onSubmit()" class="row g-4">
+          
+          <div class="col-lg-7">
+            <div class="glass-card shadow-sm p-4 p-md-5 h-100">
+              <div class="d-flex align-items-center mb-4">
+                <div class="icon-shape bg-primary-soft text-primary me-3">
+                  <i class="bi bi-file-earmark-text"></i>
+                </div>
+                <h5 class="mb-0 fw-bold">General Information</h5>
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label small text-uppercase fw-bold text-muted">Course Title</label>
+                <input type="text" formControlName="title" class="form-control custom-input lg"
+                  placeholder="e.g. Master React & Next.js from Scratch" />
+                <app-custom-validation [control]="courseForm.get('title')"></app-custom-validation>
+              </div>
+
+              <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                  <label class="form-label small text-uppercase fw-bold text-muted">Price</label>
+                  <div class="input-group group-custom">
+                    <span class="input-group-text">₹</span>
+                    <input type="number" formControlName="price" class="form-control custom-input" placeholder="0.00" />
+                  </div>
+                  <app-custom-validation [control]="courseForm.get('price')"></app-custom-validation>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small text-uppercase fw-bold text-muted">Difficulty Level</label>
+                  <select formControlName="level" class="form-select custom-input">
+                    <option value="beginner">Beginner</option>
+                    <option value="intermediate">Intermediate</option>
+                    <option value="advanced">Advanced</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="mb-0">
+                <label class="form-label small text-uppercase fw-bold text-muted">Description</label>
+                <textarea formControlName="description" class="form-control custom-input" rows="6"
+                  placeholder="What are the key outcomes of this course?"></textarea>
+                <app-custom-validation [control]="courseForm.get('description')"></app-custom-validation>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="glass-card shadow-sm p-4 h-100 d-flex flex-column">
+              <div class="d-flex align-items-center mb-4">
+                <div class="icon-shape bg-success-soft text-success me-3">
+                  <i class="bi bi-gear"></i>
+                </div>
+                <h5 class="mb-0 fw-bold">Settings & Media</h5>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label small text-uppercase fw-bold text-muted">Category</label>
+                <select formControlName="category" class="form-select custom-input">
+                  <option value="" disabled selected>Select Category</option>
+                  <option *ngFor="let cat of categories" [value]="cat._id">{{ cat.cat_name }}</option>
+                </select>
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label small text-uppercase fw-bold text-muted">Instructor</label>
+                <select formControlName="instructor" class="form-select custom-input">
+                  <option value="" disabled>Assign Teacher</option>
+                  <option *ngFor="let u of users" [value]="u._id">{{ u.username }}</option>
+                </select>
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label small text-uppercase fw-bold text-muted">Thumbnail Image</label>
+                <div class="upload-zone position-relative" [class.has-preview]="imagePreview">
+                  <input type="file" (change)="onImageChange($event)" class="file-input" accept="image/*" />
+                  <div class="upload-content text-center" *ngIf="!imagePreview">
+                    <div class="mb-2"><i class="bi bi-cloud-arrow-up fs-1 text-primary"></i></div>
+                    <p class="mb-0 fw-medium">Drop your image here</p>
+                    <span class="text-muted small">Supports JPG, PNG (16:9 recommended)</span>
+                  </div>
+                  <img *ngIf="imagePreview" [src]="imagePreview" class="preview-img" />
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label small text-uppercase fw-bold text-muted">Preview Video</label>
+                <div class="video-upload-btn-fancy">
+                  <input type="file" (change)="onVideoChange($event)" class="file-input" accept="video/*" />
+                  <div class="d-flex align-items-center justify-content-between w-100">
+                    <div class="d-flex align-items-center">
+                      <i class="bi bi-play-btn fs-4 text-danger me-3"></i>
+                      <span class="text-truncate" style="max-width: 200px;">{{ videoName || 'Select intro video...' }}</span>
+                    </div>
+                    <i class="bi bi-plus-lg small text-muted"></i>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-auto">
+                <button type="submit" class="btn btn-primary-gradient w-100 py-3 fw-bold rounded-pill shadow" [disabled]="isSubmitting">
+                  <span *ngIf="!isSubmitting">Publish Masterclass</span>
+                  <div *ngIf="isSubmitting" class="spinner-border spinner-border-sm"></div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

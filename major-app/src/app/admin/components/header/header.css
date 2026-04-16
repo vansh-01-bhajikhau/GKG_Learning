@@ -1,0 +1,72 @@
+/* ----- header (top bar) ----- */
+.admin-header {
+    background: #0b2b3f;
+    /* GKG deep navy */
+    padding: 0.7rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: white;
+    box-shadow: 0 4px 12px rgba(0, 30, 60, 0.2);
+    z-index: 1030;
+    flex-shrink: 0;
+}
+
+.logo-area h2 {
+    font-weight: 700;
+    font-size: 2rem;
+    letter-spacing: -0.5px;
+    color: white;
+    margin: 0;
+}
+
+.logo-area span {
+    color: #80c4ff;
+    font-weight: 400;
+}
+
+.header-search {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 60px;
+    padding: 0.3rem 1rem;
+    display: flex;
+    align-items: center;
+    border: 1px solid #30658a;
+}
+
+.header-search input {
+    background: transparent;
+    border: none;
+    color: white;
+    padding: 0.4rem 1rem;
+    width: 260px;
+    outline: none;
+}
+
+.header-search input::placeholder {
+    color: #b0c9e0;
+}
+
+.header-search i {
+    color: #b0c9e0;
+}
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.avatar {
+    background: #3f7ca3;
+    width: 44px;
+    height: 44px;
+    border-radius: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: white;
+    border: 2px solid white;
+}

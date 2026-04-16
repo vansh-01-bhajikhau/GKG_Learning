@@ -1,0 +1,75 @@
+<div class="add-container py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-6">
+        <div class="form-card shadow-sm border-0 rounded-4 overflow-hidden bg-white">
+          <div class="form-header p-4 text-center border-bottom bg-white">
+            <div class="icon-circle bg-light-primary mx-auto mb-3">
+              <i class="bi bi-folder-plus text-primary"></i>
+            </div>
+            <h4 class="fw-bold text-dark mb-1">Create New Category</h4>
+            <p class="text-muted small">Organize your courses by adding a new classification.</p>
+          </div>
+
+          <div class="card-body p-4 p-md-5">
+            <form [formGroup]="categoryForm" (ngSubmit)="onSubmit()">
+              
+              <div class="form-group mb-4">
+                <label class="form-label fw-semibold text-secondary">Display Name</label>
+                <input
+                  type="text"
+                  formControlName="cat_name"
+                  class="form-control modern-input p-3"
+                  placeholder="e.g. Web Development"
+                />
+                <app-custom-validation [control]="categoryForm.get('cat_name')"></app-custom-validation>
+              </div>
+
+              <div class="form-group mb-5">
+                <label class="form-label fw-semibold text-secondary">Category Branding (Icon/Image)</label>
+                <div 
+                  class="upload-dropzone" 
+                  [class.has-file]="newImagePreview"
+                  (click)="fileInput.click()">
+                  
+                  <input
+                    #fileInput
+                    type="file"
+                    class="d-none"
+                    (change)="onFileChange($event)"
+                    accept="image/*"
+                  />
+
+                  <div *ngIf="!newImagePreview" class="dropzone-content py-4">
+                    <i class="bi bi-cloud-arrow-up display-5 text-primary opacity-50"></i>
+                    <p class="mt-2 mb-0 fw-medium">Click to upload or drag and drop</p>
+                    <span class="text-muted extra-small">PNG, JPG or SVG (Max. 2MB)</span>
+                  </div>
+
+                  <div *ngIf="newImagePreview" class="preview-overlay">
+                    <img [src]="newImagePreview" class="rounded-3 shadow-sm" alt="Preview" />
+                    <button type="button" class="btn btn-danger btn-sm rounded-circle shadow remove-btn" (click)="$event.stopPropagation(); removeFile()">
+                      <i class="bi bi-x"></i>
+                    </button>
+                  </div>
+                </div>
+                <app-custom-validation [control]="categoryForm.get('cat_pic')"></app-custom-validation>
+              </div>
+
+              <div class="d-grid gap-2">
+                <button type="submit" [disabled]="categoryForm.invalid || isSubmitting" class="btn btn-primary btn-lg rounded-3 shadow-sm py-3">
+                  <span *ngIf="!isSubmitting">Publish Category</span>
+                  <div *ngIf="isSubmitting" class="spinner-border spinner-border-sm"></div>
+                </button>
+                <a routerLink="/admin/showcategory" class="btn btn-link text-muted mt-2">
+                   Cancel and return to list
+                </a>
+              </div>
+
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

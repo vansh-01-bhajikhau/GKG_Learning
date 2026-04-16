@@ -1,0 +1,144 @@
+<section class="cart-header text-center">
+  <div class="container">
+    <h1>
+      <i class="bi bi-cart4 me-3" style="color:#e8c37b;"></i>
+      Your shopping cart
+    </h1>
+    <p class="lead">Review your selected courses before checkout</p>
+  </div>
+</section>
+
+<div class="container my-5">
+  <div class="row g-5">
+
+    <!-- ================= LEFT: CART ITEMS ================= -->
+    <div class="col-lg-7">
+
+      <div class="cart-item" *ngFor="let c of cart">
+        <div class="row align-items-center">
+
+          <div class="col-md-2 col-4">
+            <img [src]="'http://localhost:3000/upload/' + c.courseId.image" class="product-img-lg w-100 rounded" alt="">
+          </div>
+
+          <div class="col-md-6 col-8">
+            <h5>{{c.courseId.title}}</h5>
+
+            <div class="text-muted">
+              <i class="bi bi-person-circle me-1"></i>
+              {{c.courseId.instructor?.username}}
+            </div>
+
+            <div class="mt-1">
+              <i class="bi bi-star-fill me-1" style="color:#e8b551;"></i>
+              4.8 (125k)
+            </div>
+          </div>
+
+          <div class="col-md-2 col-6 mt-3 mt-md-0">
+            <strong>₹{{c.courseId.price}}</strong><br>
+            <small class="text-muted text-decoration-line-through">
+              ₹{{c.courseId.price + 1000}}
+            </small>
+          </div>
+
+          <div class="col-md-2 col-6 mt-3 mt-md-0 text-end">
+            <button class="btn btn-outline-danger btn-sm" (click)="removeFromCart(c.courseId._id)">
+              <i class="bi bi-trash3 me-1"></i>Remove
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Continue Shopping -->
+      <div class="mt-4">
+        <a routerLink="/courses" class="text-decoration-none" style="color:#1e3a3f;">
+          <i class="bi bi-arrow-left me-2"></i>Continue shopping
+        </a>
+      </div>
+
+    </div>
+
+    <!-- ================= RIGHT: PAYMENT ================= -->
+    <div class="col-lg-5">
+
+      <div class="cart-card p-4">
+
+        <h3 class="fw-bold mb-4" style="color:#1e3a3f;">
+          <i class="bi bi-credit-card-2-front-fill me-2" style="color:#e8c37b;"></i>
+          Payment details
+        </h3>
+
+        <!-- Icons -->
+        <div class="payment-icons mb-3">
+          <span class="payment-icon"><i class="bi bi-credit-card"></i> Visa</span>
+          <span class="payment-icon"><i class="bi bi-credit-card"></i> MC</span>
+          <span class="payment-icon"><i class="bi bi-credit-card"></i> Amex</span>
+          <span class="payment-icon"><i class="bi bi-paypal"></i> PayPal</span>
+        </div>
+
+        <!-- Security -->
+        <div class="secure-badge d-flex align-items-center gap-2 mb-4">
+          <span class="fs-4">🔒</span>
+          <div>
+            <strong>256-bit encryption</strong><br>
+            <small>Your payment data is safe and secure.</small>
+          </div>
+        </div>
+
+        <!-- ================= ORDER SUMMARY ================= -->
+        <div class="p-4 rounded-4" style="background: #faf6f2;">
+
+          <h5 class="fw-semibold mb-3" style="color:#1e3a3f;">
+            Order summary
+          </h5>
+
+          <div class="d-flex justify-content-between mb-2">
+            <span>Subtotal:</span>
+            <span>₹{{getTotalAmount()}}</span>
+          </div>
+
+          <div class="d-flex justify-content-between mb-2">
+            <span>Discount:</span>
+            <span class="text-success">₹0</span>
+          </div>
+
+          <div class="d-flex justify-content-between mb-3">
+            <span>Platform Fee:</span>
+            <span>₹100</span>
+          </div>
+
+          <hr>
+
+          <div class="d-flex justify-content-between fw-bold">
+            <span>Total</span>
+            <span>₹{{getTotalAmount() + 100}}</span>
+          </div>
+
+
+
+          <!-- ONLINE -->
+          <button class="btn btn-success w-100 mt-4" (click)="payNow()">
+            <i class="bi bi-lock-fill me-2"></i>Pay Now
+          </button>
+
+          <p class="text-center small mt-3 mb-0 text-muted">
+            <i class="bi bi-shield-check me-1"></i>
+            30-day money-back guarantee
+          </p>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="mt-4 text-center small text-secondary">
+          <i class="bi bi-check-circle-fill me-1" style="color:#e8c37b;"></i>
+          By completing your purchase you agree to our
+          <a href="#">Terms</a> & <a href="#">Privacy Policy</a>.
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>

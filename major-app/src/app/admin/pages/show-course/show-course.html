@@ -1,0 +1,79 @@
+<div class="admin-container mt-5">
+    <div class="dashboard-header d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="page-title">Course Management</h2>
+            <p class="text-muted small">Total Courses: {{ courses.length }}</p>
+        </div>
+        <a class="btn-create-premium" routerLink="/admin/addcourse">
+            <div class="btn-content">
+                <i class="bi bi-plus-lg"></i>
+                <span>Create New Course</span>
+            </div>
+            <div class="btn-shine"></div>
+        </a>
+    </div>
+
+    <div class="card table-card shadow-sm border-0">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th class="ps-4">#</th>
+                        <th>Course Detail</th>
+                        <th>Price</th>
+                        <th>Level</th>
+                        <th class="text-end pe-4">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngIf="isLoading">
+                        <td colspan="5" class="text-center py-5">
+                            <div class="spinner-border text-primary" role="status"></div>
+                        </td>
+                    </tr>
+
+                    <tr *ngIf="!isLoading && courses.length === 0">
+                        <td colspan="5" class="text-center py-5 text-muted">
+                            No courses found. Start by creating one!
+                        </td>
+                    </tr>
+
+                    <tr *ngFor="let c of courses; let i = index" class="hover-row">
+                        <td class="ps-4 text-muted small">{{ i + 1 }}</td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <div class="img-container me-3">
+                                    <img [src]="'http://localhost:3000/upload/' + (c.image || c.thumbnail)"
+                                        class="rounded" alt="course" />
+                                </div>
+                                <div>
+                                    <div class="fw-bold text-dark">{{ c.title }}</div>
+                                    <div class="text-muted smaller">ID: {{ c._id.substring(0,8) }}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="price-text">₹{{ c.price }}</span>
+                        </td>
+                        <td>
+                            <span class="badge" [ngClass]="getLevelClass(c.level)">
+                                {{ c.level || 'All Levels' }}
+                            </span>
+                        </td>
+                        <td class="text-end pe-4">
+                            <div class="action-group">
+                                <a class="btn-action edit" [routerLink]="'/admin/updatecourse/' + c._id">
+                                    <i class="bi bi-pencil-square"></i>
+                                </a>
+                                <button class="btn-action delete"
+                                    (click)="$event.stopPropagation(); deleteCourse(c._id)">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

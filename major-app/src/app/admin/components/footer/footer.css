@@ -1,0 +1,52 @@
+/* ----- footer (stays at bottom) ----- */
+.admin-footer {
+    background: #0f293d;
+    color: #b0cbe2;
+    padding: 1rem 2rem;
+    text-align: center;
+    font-size: 0.9rem;
+    border-top: 1px solid #254f6b;
+    flex-shrink: 0;
+}
+
+.admin-footer a {
+    color: #b0cbe2;
+    text-decoration: none;
+    margin: 0 0.8rem;
+}
+
+.admin-footer a:hover {
+    color: white;
+}
+
+/* responsive */
+@media (max-width: 991px) {
+    .sidebar {
+        width: 90px;
+    }
+
+    .sidebar .nav-link span {
+        display: none;
+    }
+
+    .sidebar-footer-text {
+        display: none;
+    }
+
+    .logo-area h2 {
+        font-size: 1.6rem;
+    }
+
+    .header-search input {
+        width: 140px;
+    }
+}
+
+
+
+@media (max-width: 991px) {
+      .hero-title { font-size: 3.2rem; }
+      .search-bar { flex-direction: column; background: transparent; box-shadow: none; padding: 0; }
+      .search-bar input { width: 100%; background: white; border-radius: 60px; padding: 1rem 2rem; }
+      .search-bar button { width: 100%; margin-top: 0.5rem; }
+    }

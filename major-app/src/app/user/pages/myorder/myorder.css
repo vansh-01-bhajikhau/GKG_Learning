@@ -1,0 +1,149 @@
+/* Variables */
+:root {
+  --primary-teal: #1e3a3f;
+  --accent-gold: #e8c37b;
+  --bg-light: #f8f9fa;
+  --border-color: #eef0f2;
+}
+
+.library-title {
+  font-weight: 800;
+  color: var(--primary-teal);
+  position: relative;
+}
+
+/* Main Card Styling */
+.order-master-card {
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.order-master-card:hover {
+  box-shadow: 0 10px 25px rgba(30, 58, 63, 0.08);
+}
+
+/* Header Section */
+.order-header {
+  background: #fafbfc;
+  padding: 12px 25px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.order-meta .label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #99a;
+  margin-right: 5px;
+}
+
+.order-meta .value {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--primary-teal);
+}
+
+.order-meta .divider {
+  margin: 0 10px;
+  color: #ddd;
+}
+
+/* Course Items */
+.order-body {
+  padding: 25px;
+}
+
+.mini-course-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 0;
+}
+
+.mini-course-item:not(:last-child) {
+  border-bottom: 1px dashed #eee;
+}
+
+.course-icon {
+  font-size: 1.5rem;
+  color: var(--primary-teal);
+  opacity: 0.7;
+}
+
+.course-info h5 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #333;
+}
+
+/* Payment Badges */
+.badge-payment {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 50px;
+  background: #e1f5fe;
+  color: #0288d1;
+}
+
+/* Price & Buttons */
+.order-price {
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--primary-teal);
+}
+
+.btn-player {
+  background: #636e72;
+  color: white;
+  border-radius: 10px;
+  padding: 12px;
+  font-weight: 600;
+  border: none;
+  transition: 0.3s;
+}
+
+.btn-player:hover {
+  background: #2c545c;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.btn-invoice {
+  background: transparent;
+  color: #666;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 0.85rem;
+}
+
+.btn-invoice:hover {
+  background: #f8f9fa;
+}
+
+/* Empty State Styling */
+.empty-library {
+  padding: 100px 0;
+}
+
+.empty-icon {
+  font-size: 4rem;
+  margin-bottom: 20px;
+}
+
+.bg-soft-teal {
+  background: #e6eeef;
+  color: var(--primary-teal);
+  font-weight: 700;
+}
+
+/* Responsive Border */
+@media (min-width: 992px) {
+  .border-start-lg {
+    border-left: 1px solid var(--border-color) !important;
+  }
+}

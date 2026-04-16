@@ -1,0 +1,118 @@
+<!-- ===== PAGE HEADER ===== -->
+<section class="courses-header text-center ">
+    <div class="container">
+        <h1>Explore our courses</h1>
+        <p class="lead">Discover expert-led courses across development, data, design, and more.</p>
+        <!-- simple search bar (modern touch) -->
+        <div class="row justify-content-center mt-4">
+            <div class="col-md-6">
+                <div class="input-group">
+
+                    <!-- Search Input -->
+                    <!-- Search Input -->
+                    <input type="text" class="form-control form-control-lg bg-white" [(ngModel)]="searchText"
+                        (input)="searchCourse()"
+                        placeholder="Search courses like Angular, Python, UI/UX, Data Science..."
+                        style="border-radius: 60px 0 0 60px; border: 1px solid #ebddd1;">
+
+                    <!-- Search Button -->
+                    <button class="btn" (click)="searchCourse()"
+                        style="background: #e8c37b; border-radius: 0 60px 60px 0; color: #1e3a3f; font-weight: 600; padding: 0 2rem;">
+                        Search
+                    </button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== COURSES SECTION (filter sidebar + grid) ===== -->
+<div class="container-fluid p-lg-5 my-5 reveal-on-scroll">
+
+    <div class="d-flex justify-content-between align-items-end flex-wrap mb-4">
+        <div>
+            <h2 class="section-title" style="font-weight: 800; color: var(--primary-teal);">
+                Trending Courses
+            </h2>
+            <p class="text-muted">
+                Discover the most popular courses chosen by thousands of learners.
+            </p>
+        </div>
+
+        <a [routerLink]="'/courses'" class="view-all-link"
+            style="text-decoration: none; color: var(--accent-gold); font-weight: 700;">
+            View All <i class="bi bi-arrow-right"></i>
+        </a>
+    </div>
+
+
+    <div class="row">
+
+        <!-- If search result is empty -->
+        <div *ngIf="filteredCourses.length === 0" class="col-12 text-center p-5">
+            <h4 class="fw-bold">No Courses Found</h4>
+            <p class="text-muted">Try searching for something else.</p>
+        </div>
+
+        <!-- Course Cards -->
+        <div class="col-lg-3 col-md-6 mt-4" *ngFor="let c of filteredCourses">
+            <div class="course-card" [routerLink]="['/explore', c._id]">
+
+                <div class="category-tag">Best Seller</div>
+
+                <div class="course-thumb">
+                    <img [src]="'http://localhost:3000/upload/' + c.image" alt="{{c.title}}"
+                        class="img-fluid course-img">
+                </div>
+
+                <div class="course-body">
+                    <div class="course-title">{{c.title}}</div>
+
+                    <div class="course-instructor">
+                        By {{ c.instructor?.username || 'Expert Instructor' }}
+                    </div>
+
+                    <p class="course-desc text-muted" style="font-size: 0.85rem; margin-bottom: 12px;">
+                        Learn practical skills with real-world projects.
+                    </p>
+
+                    <div class="rating">
+                        <span class="rating-num">4.8</span>
+                        <div class="stars">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-half"></i>
+                        </div>
+                        <span class="review-count">(125k learners)</span>
+                    </div>
+                </div>
+
+                <div class="course-footer d-flex justify-content-between align-items-center">
+
+                    <div class="price-container">
+                        <span class="price-main">₹{{c.price}}</span>
+                        <small class="text-muted text-decoration-line-through ms-1">₹{{c.price + 1000}}</small>
+                    </div>
+
+                    <!-- 🔥 If NOT purchased -->
+                    <button *ngIf="!isPurchased(c._id)" class="btn btn-purchase"
+                        (click)="$event.stopPropagation(); addToCart(c._id)">
+                        Purchase
+                    </button>
+
+                    <!-- 🔥 If already purchased -->
+                    <button *ngIf="isPurchased(c._id)" class="btn btn-success"
+                        (click)="$event.stopPropagation(); startLearning(c._id)">
+                        Start Learning
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>

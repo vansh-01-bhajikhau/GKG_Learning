@@ -1,0 +1,56 @@
+<section class="category-hero text-center py-5 ">
+  <div class="container py-4">
+    <h1 class="display-4 fw-bold mb-3">Master a New Skill</h1>
+    <p class="lead opacity-75 mb-4">Choose a category to start your learning journey</p>
+    
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        <div class="search-glass shadow-sm">
+          <i class="bi bi-search ms-3"></i>
+          <input 
+            type="text" 
+            [(ngModel)]="searchText" 
+            (input)="filterCategories()" 
+            placeholder="Search categories (e.g., Coding, Music...)"
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container my-5">
+  <div class="row" *ngIf="isLoading">
+    <div class="col-lg-3 col-md-4 col-sm-6 mb-4" *ngFor="let item of [1,2,3,4,5,6,7,8]">
+      <div class="skeleton-card"></div>
+    </div>
+  </div>
+
+  <div class="row g-4" *ngIf="!isLoading">
+    <div class="col-lg-3 col-md-4 col-sm-6" *ngFor="let c of filteredCategories">
+      <div class="modern-category-card" (click)="openCategory(c._id)">
+        <div class="image-wrapper">
+          <img 
+            [src]="API_URL + c.cat_pic" 
+            [alt]="c.cat_name" 
+            class="cat-img"
+            loading="lazy"
+          >
+          <div class="cat-overlay">
+            <span class="btn btn-light btn-sm rounded-pill">Explore</span>
+          </div>
+        </div>
+        <div class="card-content">
+          <h5 class="m-0 fw-bold">{{c.cat_name}}</h5>
+          <small class="text-muted">60+ Courses</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!isLoading && filteredCategories.length === 0" class="text-center py-5">
+    <img src="assets/no-results.svg" alt="Empty" style="width: 150px;" class="mb-3 opacity-50">
+    <h4 class="text-muted">We couldn't find any categories matching "{{searchText}}"</h4>
+    <button class="btn btn-link" (click)="searchText=''; filterCategories()">Clear Search</button>
+  </div>
+</div>

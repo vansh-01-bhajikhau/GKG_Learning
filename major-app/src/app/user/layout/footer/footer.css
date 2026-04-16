@@ -1,0 +1,27 @@
+/* ---- footer (matching theme) ---- */
+    .footer {
+      background: #1a3034;
+      color: #cfd9d0;
+      padding: 4rem 0 2rem;
+      margin-top: 5rem;
+    }
+    .footer h6 {
+      color: #e8c37b;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+    }
+    .footer a {
+      color: #cfd9d0;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+    .footer a:hover {
+      color: #e8c37b;
+    }
+    .footer-bottom {
+      border-top: 1px solid #36565b;
+      margin-top: 3rem;
+      padding-top: 2rem;
+      font-size: 0.85rem;
+    }

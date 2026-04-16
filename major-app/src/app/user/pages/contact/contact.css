@@ -1,0 +1,159 @@
+
+   
+    /* ---- page header (warm gradient, gold accent) ---- */
+    .page-header {
+      background: linear-gradient(135deg, #f9f2e9 0%, #f0e5d8 100%);
+      padding: 3rem 0 4rem;
+      border-bottom: 1px solid #ddd2c5;
+    }
+    .page-header h1 {
+      font-weight: 800;
+      color: #1e3a3f;
+      font-size: 3.2rem;
+    }
+    .page-header h1 span {
+      color: #e8c37b !important;  /* gold */
+    }
+    .page-header .lead {
+      color: #4d5c5e !important;
+    }
+    .breadcrumb {
+      background: transparent;
+      justify-content: center;
+    }
+    .breadcrumb-item a {
+      color: #1e3a3f;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .breadcrumb-item.active {
+      color: #e8c37b;
+    }
+
+    /* ---- info cards (teal + gold accents) ---- */
+    .info-card {
+      background: white;
+      border-radius: 2rem;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 20px 30px -18px #bba88f;
+      border: 1px solid #ebddd1;
+      transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+      height: 100%;
+    }
+    .info-card:hover {
+      transform: translateY(-8px);
+      border-color: #e8c37b;
+      box-shadow: 0 30px 40px -18px #7e6852;
+    }
+    .info-icon {
+      font-size: 2.8rem;
+      color: #1e3a3f;
+      background: #f0e5d8;
+      width: 80px;
+      height: 80px;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+    }
+    .info-card h4 {
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: #1e3a3f;
+    }
+    .info-card p {
+      color: #6a7c7e;
+    }
+    .small-link {
+      color: #e8c37b;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .small-link i {
+      transition: 0.2s;
+    }
+    .small-link:hover i {
+      transform: translateX(4px);
+    }
+    .small-link:hover {
+      color: #1e3a3f;
+    }
+
+    /* ---- contact form (warm white, gold details) ---- */
+    .contact-form-wrapper {
+      background: white;
+      border-radius: 2.5rem;
+      padding: 2.8rem;
+      box-shadow: 0 25px 40px -20px #b7a187;
+      border: 1px solid #ebddd1;
+    }
+    .form-title {
+      font-weight: 700;
+      color: #1e3a3f;
+      font-size: 2rem;
+    }
+    .form-sub {
+      color: #6b7f82;
+      margin-bottom: 2rem;
+    }
+    .form-floating {
+      margin-bottom: 1.2rem;
+    }
+    .form-floating input, .form-floating textarea {
+      border: 1.5px solid #ebddd1;
+      border-radius: 20px;
+      padding: 1rem 1rem;
+      height: auto;
+      background: #fbf9f7;
+      font-weight: 400;
+    }
+    .form-floating textarea {
+      height: 140px;
+      resize: none;
+    }
+    .form-floating input:focus, .form-floating textarea:focus {
+      border-color: #e8c37b;
+      box-shadow: 0 0 0 4px rgba(232,195,123,0.2);
+      background: white;
+    }
+    .form-floating label {
+      padding-left: 1.2rem;
+      color: #6a7c7e;
+    }
+    .btn-submit {
+      background: #1e3a3f;
+      color: white;
+      border: none;
+      border-radius: 60px;
+      padding: 1rem 2rem;
+      font-weight: 600;
+      font-size: 1.1rem;
+      width: 100%;
+      margin-top: 1rem;
+      transition: 0.2s;
+    }
+    .btn-submit:hover {
+      background: #2a5057;
+      transform: translateY(-3px);
+      box-shadow: 0 18px 25px -12px #1e3a3f;
+    }
+
+    /* ---- address card (warm theme) ---- */
+    .bg-white.rounded-4 {
+      background: white !important;
+      border: 1px solid #ebddd1 !important;
+      border-radius: 2rem !important;
+      padding: 2rem !important;
+    }
+    .bg-white h5 {
+      color: #1e3a3f !important;
+    }
+    .bg-white i {
+      color: #e8c37b !important;
+    }
+
+    @media (max-width: 768px) {
+      .page-header h1 { font-size: 2.5rem; }
+    }
